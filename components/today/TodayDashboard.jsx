@@ -51,7 +51,7 @@ export function TodayLitePage({
       <div className="today-dashboard-hero today-top-layout">
         <div className="today-hero-copy">
           <div className="phase-kicker">Today</div>
-          <h1>{greeting} ✨</h1>
+          <h1>{greeting}{"\u00a0"}✨</h1>{/* the sparkle stays on the greeting's line */}
           <p>Your day, simply organized.</p>
           <div className="today-hero-actions">
             <button className="tf-save phase-primary" onClick={onPlanToday}>✨ Plan Today</button>

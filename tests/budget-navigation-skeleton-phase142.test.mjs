@@ -28,7 +28,7 @@ test("schedule and budget navigation render separate menu sets", () => {
 test("mobile footer changes between schedule and budget menus", () => {
   assert.match(appShell, /appMode === "budget" \? \(/);
   assert.match(appShell, /budget-mobile-nav/);
-  assert.match(appShell, />☰<span>Menu<\/span><\/button>/);
+  assert.match(appShell, />\s*☰<span>Menu<\/span>/); // (a sync dot may follow the label)
   assert.match(appShell, /onNavigateBudgetPage/);
   assert.match(appShell, /<span>Tasks<\/span>/);
   assert.doesNotMatch(appShell, /<span>Journal<\/span>|<span>Habits<\/span>/);

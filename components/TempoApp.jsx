@@ -12,6 +12,7 @@ import { BudgetApp, OverallPage } from "./budget/BudgetApp";
 import { MiniTempoPanel } from "./mini/MiniTempoPanel";
 import { nextUpcomingEvent } from "../utils/miniTempoDaily";
 import { miniTempoCSS } from "../styles/miniTempoReleaseStyles";
+import { tempoUiPolishCSS } from "../styles/tempoUiPolish";
 import { taskFallsOnDateForReset } from "./checkins/CheckInReset";
 import {
   DEFAULT_MEAL_BREAKS,
@@ -3131,7 +3132,7 @@ export default function App({ windowMode = "full" }) {
     syncConflictLog: normalizeSyncConflictLog(syncSettingsSnapshot.syncConflictLog),
     datasetCounts: syncDatasetCounts(events, tasks, syncSettingsSnapshot),
   };
-  const memoAppCSS    = appCSS(cvars, fontScale) + tempoLegacyInlineCSS + tempoMobileFooterPopupSafetyCSS + miniTempoCSS;
+  const memoAppCSS    = appCSS(cvars, fontScale) + tempoLegacyInlineCSS + tempoMobileFooterPopupSafetyCSS + miniTempoCSS + tempoUiPolishCSS; // polish last: it wins
   const miniUpcomingEvents = expandRecurring(events.filter(eventSourceVisible),dayStart(TODAY),addDaysSafe(dayStart(TODAY),31))
     .filter(e=>!hiddenCals.includes(e.calendar));
   const miniUpcomingEvent = nextUpcomingEvent(miniUpcomingEvents);

@@ -37,6 +37,7 @@ export function AppModeSwitch({ appMode = "schedule", onChange }) {
           onClick={() => onChange?.(mode.id)}
         >
           <span aria-hidden="true">{mode.emoji}</span>
+          <span className="app-mode-label">{mode.label}</span>
         </button>
       ))}
     </div>
@@ -155,7 +156,6 @@ export function CalendarTopbar({
   todayEventCount,
   syncStatus,
   pendingLocalChanges,
-  lastSyncedAt,
   onToggleSidebar,
   onPrevious,
   onToday,
@@ -167,6 +167,11 @@ export function CalendarTopbar({
   onTemplates,
   onShortcuts,
 }) {
+  // ⋯ menu: a plain <details> (no state here); it closes when you pick something, tap away or press Escape
+  const closeMore = e => { const d = e.currentTarget.closest("details"); if (d) d.open = false; };
+  const syncState = pendingLocalChanges > 0 ? "pending" : (syncStatus?.status || "saved");
+  const syncIcon = { saving: "⏳", failed: "⚠️", offline: "📱", pending: "●" }[syncState] || "↻";
+  const syncTitle = pendingLocalChanges > 0 ? `${pendingLocalChanges} change${pendingLocalChanges === 1 ? "" : "s"} waiting to sync. Tap to sync now.` : (syncStatus?.message || "Saved to cloud. Tap to sync now.");
   return (
     <div className="topbar">
       <button className="topbar-btn icon-only desktop-sidebar-toggle" onClick={onToggleSidebar} aria-label="Toggle sidebar">☰</button>
@@ -175,17 +180,22 @@ export function CalendarTopbar({
       <button className="topbar-btn icon-only nav-arrow" onClick={onNext} aria-label="Next">›</button>
       <div className="topbar-date">
         {title}
-        {showTodayBadge && <span className="today-badge">{todayEventCount} events</span>}
+        {showTodayBadge && <span className="today-badge">{todayEventCount} {todayEventCount === 1 ? "event" : "events"}</span>}
       </div>
       <div className="view-tabs">
         {["day", "week", "month"].map(v => <button key={v} className={`view-tab ${view === v ? "active" : ""}`} onClick={() => onViewChange(v)}>{v.charAt(0).toUpperCase() + v.slice(1)}</button>)}
       </div>
-      <SyncStatusPill syncStatus={syncStatus} onRetry={onForceSync} pendingLocalChanges={pendingLocalChanges} lastSyncedAt={lastSyncedAt} />
-      <button className="topbar-btn sync-now-btn" onClick={onForceSync}>↻ Sync</button>
+      {/* one Sync button; its icon shows the sync state (the full status lives in the sidebar) */}
+      <button className={`topbar-btn sync-now-btn sync-${syncState}`} onClick={onForceSync} title={syncTitle}>{syncIcon} Sync</button>
       <button className="topbar-btn plan-day-btn" onClick={onPlanToday}>✨ Plan Today</button>
-      <button className="topbar-btn" onClick={onSearch} aria-label="Search" title="Search (/)">🔍</button>
-      <button className="topbar-btn" onClick={onTemplates} aria-label="Day templates">🗂 Templates</button>
-      <button className="topbar-btn icon-only keyboard-shortcuts-btn" onClick={onShortcuts} aria-label="Keyboard shortcuts">⌨️</button>
+      <details className="topbar-more" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }} onKeyDown={e => { if (e.key === "Escape") e.currentTarget.open = false; }}>
+        <summary className="topbar-btn icon-only topbar-more-btn" aria-label="More">⋯</summary>
+        <div className="topbar-more-menu" role="menu">
+          <button role="menuitem" onClick={e => { closeMore(e); onSearch?.(); }}>🔍 Search <kbd>/</kbd></button>
+          <button role="menuitem" onClick={e => { closeMore(e); onTemplates?.(); }}>🗂 Day templates</button>
+          <button role="menuitem" className="keyboard-shortcuts-btn" onClick={e => { closeMore(e); onShortcuts?.(); }}>⌨️ Keyboard shortcuts <kbd>?</kbd></button>
+        </div>
+      </details>
     </div>
   );
 }
@@ -197,15 +207,21 @@ export function MobileBottomNav({
   budgetPage = "home",
   syncStatus,
   pendingLocalChanges,
-  lastSyncedAt,
-  onRetrySync,
   onToggleMenu,
   onNavigateToday,
   onNavigateCalendar,
   onNavigateTasks,
   onNavigateBudgetPage,
 }) {
+  // sync state shows as a small dot on Menu (the full status is inside the menu), not a banner over the page
   const showSync = (syncStatus?.status && syncStatus.status !== "saved") || pendingLocalChanges > 0;
+  const syncState = pendingLocalChanges > 0 ? "pending" : (syncStatus?.status || "saved");
+  const syncLabel = pendingLocalChanges > 0 ? `${pendingLocalChanges} change${pendingLocalChanges === 1 ? "" : "s"} waiting to sync` : (syncStatus?.message || syncState);
+  const menuBtn = (
+    <button className="mobile-nav-btn mobile-menu-btn" aria-expanded={Boolean(sidebarOpen)} onClick={onToggleMenu} aria-label={showSync ? `Menu (${syncLabel})` : "Menu"}>
+      ☰<span>Menu</span>{showSync && <i className={`menu-sync-dot sync-${syncState}`} aria-hidden="true" />}
+    </button>
+  );
   const budgetItems = [
     { id: "home", label: "Home", icon: "🏠" },
     { id: "account", label: "Account", icon: "💳" },
@@ -216,26 +232,23 @@ export function MobileBottomNav({
 
   return (
     <>
-      {showSync && (
-        <div className="mobile-sync-strip"><SyncStatusPill syncStatus={syncStatus} onRetry={onRetrySync} pendingLocalChanges={pendingLocalChanges} lastSyncedAt={lastSyncedAt} /></div>
-      )}
 
       <div className={`mobile-nav ${appMode === "budget" ? "budget-mobile-nav" : ""}`} role="navigation" aria-label="Mobile primary navigation">
         {appMode === "budget" ? (
           <>
-            <button className={`mobile-nav-btn ${sidebarOpen ? "active" : ""}`} onClick={onToggleMenu}>☰<span>Menu</span></button>
+            {menuBtn}
             {budgetItems.map(item => (
               <button key={item.id} className={`mobile-nav-btn ${budgetPage === item.id ? "active" : ""}`} onClick={() => onNavigateBudgetPage?.(item.id)}>{item.icon}<span>{item.label}</span></button>
             ))}
           </>
         ) : appMode === "overall" ? (
           <>
-            <button className={`mobile-nav-btn ${sidebarOpen ? "active" : ""}`} onClick={onToggleMenu}>☰<span>Menu</span></button>
+            {menuBtn}
             <button className="mobile-nav-btn active">🌿<span>Overall</span></button>
           </>
         ) : (
           <>
-            <button className={`mobile-nav-btn ${sidebarOpen ? "active" : ""}`} onClick={onToggleMenu}>☰<span>Menu</span></button>
+            {menuBtn}
             <button className={`mobile-nav-btn ${page === "today" ? "active" : ""}`} onClick={onNavigateToday}>🌤️<span>Today</span></button>
             <button className={`mobile-nav-btn ${page === "calendar" ? "active" : ""}`} onClick={onNavigateCalendar}>🗓️<span>Calendar</span></button>
             <button className={`mobile-nav-btn ${page === "tasks" ? "active" : ""}`} onClick={onNavigateTasks}>✅<span>Tasks</span></button>

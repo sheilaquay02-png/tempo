@@ -10,9 +10,14 @@ const {
   normalizeSyncConflictLog,
 } = Core;
 
+// developer-only sync details: shown only when this device has tempo-sync-debug = "1" in localStorage
+const syncDebugEnabled = () => { try { return typeof window !== "undefined" && window.localStorage.getItem("tempo-sync-debug") === "1"; } catch { return false; } };
+const hourLabel = h => `${((h + 11) % 12) + 1}:00 ${h < 12 ? "am" : "pm"}`;
+
 export function SettingsPanel({ onClose, fontSize, setFontSize, darkMode, setDarkMode, theme, setTheme, workStart, setWorkStart, workEnd, setWorkEnd, mealBreaks, setMealBreaks, planningRules, setPlanningRules, timezone, setTimezone, categories, setCategories, user, onSignOut, gameStats, onForceSync, syncStatus, syncDebug, onRestartOnboarding, onDownloadData }) {
   const [catDraft, setCatDraft] = useState({ icon: "✨", label: "", color: "#FF7BAC" });
   const [syncDebugOpen, setSyncDebugOpen] = useState(false);
+  const [showSyncDebug] = useState(syncDebugEnabled);
   const debug = syncDebug || {};
   const datasetCounts = debug.datasetCounts || {};
   const recentConflicts = normalizeSyncConflictLog(debug.syncConflictLog || []).slice(0, 5);
@@ -66,7 +71,7 @@ export function SettingsPanel({ onClose, fontSize, setFontSize, darkMode, setDar
                 <button className="signout-btn" onClick={onSignOut}>Sign out</button>
               </div>
               {syncStatus?.message && <div className="settings-section-desc">Sync status: {syncStatus.message}</div>}
-              <div className={`sync-debug-panel ${syncDebugOpen ? "open" : "collapsed"}`}>
+              {showSyncDebug && <div className={`sync-debug-panel ${syncDebugOpen ? "open" : "collapsed"}`}>
                 <button type="button" className="sync-debug-top sync-debug-toggle" onClick={() => setSyncDebugOpen(v => !v)} aria-expanded={syncDebugOpen}>
                   <strong>Sync debug</strong>
                   <span>{debug.dataReady ? "Ready" : "Loading"} {syncDebugOpen ? "⌃" : "⌄"}</span>
@@ -96,7 +101,7 @@ export function SettingsPanel({ onClose, fontSize, setFontSize, darkMode, setDar
                     <div className="settings-section-desc">Deleted-item tombstones are kept for 90 days so removed items do not reappear on another device.</div>
                   </div>
                 )}
-              </div>
+              </div>}
             </div>
           )}
           {/* Your data */}
@@ -146,8 +151,9 @@ export function SettingsPanel({ onClose, fontSize, setFontSize, darkMode, setDar
             <div className="settings-section-label">Work Hours</div>
             <div className="settings-section-desc">Set your working window</div>
             <div className="work-hours-row">
-              <label>Start <input type="number" className="tf-num wh-input" min={0} max={23} value={workStart} onChange={e => setWorkStart(Number(e.target.value))} /> {workStart < 12 ? "am" : workStart === 12 ? "pm" : `${workStart - 12}pm`}</label>
-              <label>End <input type="number" className="tf-num wh-input" min={0} max={23} value={workEnd} onChange={e => setWorkEnd(Number(e.target.value))} /> {workEnd < 12 ? "am" : workEnd === 12 ? "pm" : `${workEnd - 12}pm`}</label>
+              <label>Start <select className="tf-select wh-select" value={workStart} onChange={e => setWorkStart(Number(e.target.value))}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{hourLabel(h)}</option>)}</select></label>
+              <span className="meal-dash">–</span>
+              <label>End <select className="tf-select wh-select" value={workEnd} onChange={e => setWorkEnd(Number(e.target.value))}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{hourLabel(h)}</option>)}</select></label>
             </div>
           </div>
           {/* Meal breaks */}
@@ -180,14 +186,14 @@ export function SettingsPanel({ onClose, fontSize, setFontSize, darkMode, setDar
             <div className="settings-section-desc">Add, rename, recolor, or remove event and task categories</div>
             <div style={{display:"flex",flexDirection:"column",gap:8}}>
               {categories.map(c => (
-                <div key={c.id} className="tf-row">
+                <div key={c.id} className="tf-row settings-cat-row">
                   <input className="tf-input" style={{width:44,flex:"0 0 44px",textAlign:"center"}} value={c.icon} onChange={e => updateCategory(c.id, { icon: e.target.value })}/>
                   <input className="tf-input" value={c.label} onChange={e => updateCategory(c.id, { label: e.target.value })}/>
                   <input type="color" className="tf-input" style={{width:48,flex:"0 0 48px",padding:4}} value={c.color} onChange={e => updateCategory(c.id, { color: e.target.value })}/>
-                  <button className="tf-cancel" onClick={() => removeCategory(c.id)}>Remove</button>
+                  <button className="tf-cancel settings-cat-remove" onClick={() => removeCategory(c.id)} aria-label={`Remove ${c.label}`} title="Remove"><span className="cat-remove-word">Remove</span><span className="cat-remove-x" aria-hidden="true">✕</span></button>
                 </div>
               ))}
-              <div className="tf-row">
+              <div className="tf-row settings-cat-row">
                 <input className="tf-input" style={{width:44,flex:"0 0 44px",textAlign:"center"}} value={catDraft.icon} onChange={e => setCatDraft(d => ({ ...d, icon: e.target.value }))}/>
                 <input className="tf-input" placeholder="New category" value={catDraft.label} onChange={e => setCatDraft(d => ({ ...d, label: e.target.value }))}/>
                 <input type="color" className="tf-input" style={{width:48,flex:"0 0 48px",padding:4}} value={catDraft.color} onChange={e => setCatDraft(d => ({ ...d, color: e.target.value }))}/>

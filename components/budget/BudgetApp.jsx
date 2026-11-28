@@ -1762,20 +1762,20 @@ export function OverallPage({ budgetSummary, rhythmSummary }) {
       <section className="budget-hero phase-hero">
         <div>
           <div className="phase-kicker">Overall</div>
-          <h1>🌿 Overall rhythm + money view</h1>
-          <p>This mode will connect Budget and Schedule later. For now it confirms the combined shell is ready.</p>
+          <h1>🌿 Overall</h1>
+          <p>Your schedule and your money at a glance.</p>
         </div>
       </section>
       <section className="budget-metrics-grid">
-        <BudgetMetric label="Budget buckets" value={budgetSummary.bucketCount} detail="Editable Budget V1 buckets" />
-        <BudgetMetric label="Accounts" value={budgetSummary.accountCount} detail="Bank/account skeleton ready" />
-        <BudgetMetric label="Task completion" value={`${rhythmSummary?.taskCompletionRate30 ?? 0}%`} detail="Last 30 days" />
-        <BudgetMetric label="Australia-ready" value={formatBudgetMoney(budgetSummary.australiaReadyFunds, "SGD")} detail="Budget data only for now" />
+        <BudgetMetric label="Budget buckets" value={budgetSummary.bucketCount} detail="Spending and saving categories" />
+        <BudgetMetric label="Accounts" value={budgetSummary.accountCount} detail="Bank and cash accounts" />
+        <BudgetMetric label="Task completion" value={`${rhythmSummary?.taskCompletionRate30 ?? 0}%`} detail="Tasks finished, last 30 days" />
+        <BudgetMetric label="Australia-ready" value={formatBudgetMoney(budgetSummary.australiaReadyFunds, "SGD")} detail="Funds marked Australia-ready" />
       </section>
       <section className="budget-card">
-        <p className="budget-kicker">Coming after Budget core</p>
-        <h2>Pattern comparison</h2>
-        <p>Later, Overall may compare spending with your calendar and tasks to help you plan more clearly.</p>
+        <p className="budget-kicker">Coming later</p>
+        <h2>Spending next to your schedule</h2>
+        <p>See how busy weeks and quiet weeks line up with what you spend.</p>
       </section>
     </main>
   );
