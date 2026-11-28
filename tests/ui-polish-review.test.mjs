@@ -52,3 +52,9 @@ test("settings: one time format, compact categories, Sync debug hidden, one app 
   assert.match(settings, /settings-cat-row/);
   assert.match(css, /:root\{--mono:var\(--font,'Nunito',sans-serif\)!important;\}/);
 });
+
+test("week gridlines are 50% transparent; the Tasks header stays inside the page", () => {
+  assert.match(css, /\.wt-hour-cell,\.wt-day-header\{border-color:color-mix\(in srgb, var\(--border\) 50%, transparent\)!important;\}/);
+  assert.match(css, /margin:12px 0 0!important;width:auto!important;max-width:100%!important;/);
+  assert.doesNotMatch(css, /tasks-page-head\{margin:10px 10px 0/);
+});

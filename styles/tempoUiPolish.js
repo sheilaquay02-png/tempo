@@ -64,16 +64,20 @@ export const tempoUiPolishCSS = `
   .topbar .view-tabs .view-tab{flex:1 1 0!important;}
 }
 
+/* week view: gridlines at 50% transparency (same theme colour, half as strong) */
+.wt-hour-cell,.wt-day-header{border-color:color-mix(in srgb, var(--border) 50%, transparent)!important;}
+
 /* ── Tasks ─────────────────────────────────────────────────────────────── */
 /* the page header is a rounded card like the other pages */
-.tasks-page .tasks-page-head{border-radius:var(--radius,22px)!important;border:1px solid var(--border)!important;background:var(--surface,#fff)!important;box-shadow:var(--shadow-sm,0 10px 28px rgba(116,78,60,.055))!important;padding:16px 18px!important;margin:12px 12px 0!important;align-items:center!important;gap:12px!important;}
+.tasks-page .tasks-page-head{border-radius:var(--radius,22px)!important;border:1px solid var(--border)!important;background:var(--surface,#fff)!important;box-shadow:var(--shadow-sm,0 10px 28px rgba(116,78,60,.055))!important;padding:16px 18px!important;margin:12px 0 0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;align-items:center!important;gap:12px!important;}
 .tasks-open-total{display:grid;justify-items:end;gap:2px;flex:0 0 auto;}
 .tasks-open-total small{font-size:11px;font-weight:700;color:var(--text3);white-space:nowrap;}
+.tasks-page-head > div:first-child{min-width:0;}
 .tasks-hint-phone{display:none;}
 @media(max-width:768px){
   .tasks-hint-wide{display:none;}
   .tasks-hint-phone{display:inline;}
-  .tasks-page .tasks-page-head{margin:10px 10px 0!important;padding:14px!important;}
+  .tasks-page .tasks-page-head{margin:10px 0 0!important;padding:14px!important;}
 }
 
 /* ── Budget (phones) ───────────────────────────────────────────────────── */
