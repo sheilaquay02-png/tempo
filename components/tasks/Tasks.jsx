@@ -398,7 +398,7 @@ export function TaskPeriodCard({ cardScope, tasks, categories, periodDate, setPe
         </div>
       )}
       <div className="task-period-list">
-        {sorted.length ? sorted.map(t => <div key={t.id} className="task-card-with-move"><TaskItem task={t} onToggle={onToggle} onEdit={onEdit} onScheduleTask={onScheduleTask} categories={categories} />{cardScope !== "day" && <button className="mini-move-btn" onClick={() => onMoveTaskPeriod(t.id, "day", new Date(TODAY))}>Move to Day</button>}{cardScope !== "week" && <button className="mini-move-btn" onClick={() => onMoveTaskPeriod(t.id, "week", new Date(TODAY))}>Move to Week</button>}{cardScope !== "month" && <button className="mini-move-btn" onClick={() => onMoveTaskPeriod(t.id, "month", new Date(TODAY))}>Move to Month</button>}</div>) : <div className="task-card-empty">No tasks here yet 🌸<br/><small>Drop a task here or add one small task.</small></div>}
+        {sorted.length ? sorted.map(t => <div key={t.id} className="task-card-with-move"><TaskItem task={t} onToggle={onToggle} onEdit={onEdit} onScheduleTask={onScheduleTask} categories={categories} />{!t.done && cardScope !== "day" && <button className="mini-move-btn" onClick={() => onMoveTaskPeriod(t.id, "day", new Date(TODAY))}>Move to Day</button>}{!t.done && cardScope !== "week" && <button className="mini-move-btn" onClick={() => onMoveTaskPeriod(t.id, "week", new Date(TODAY))}>Move to Week</button>}{!t.done && cardScope !== "month" && <button className="mini-move-btn" onClick={() => onMoveTaskPeriod(t.id, "month", new Date(TODAY))}>Move to Month</button>}</div>) : <div className="task-card-empty">No tasks here yet 🌸<br/><small>Drop a task here or add one small task.</small></div>}
       </div>
     </div>
   );
@@ -414,14 +414,23 @@ export function TasksPage({ tasks, categories, onToggle, onAdd, onEdit, onSchedu
     window.addEventListener("tempo-mobile-task-drop", handler);
     return () => window.removeEventListener("tempo-mobile-task-drop", handler);
   }, [onMoveTaskPeriod, periodDate]);
+  const shownOpen = ["day", "week", "month"].reduce((n, sc) => n + tasks.filter(t => !t.done && taskBelongsToPeriod(t, sc, periodDate)).length, 0);
+  const otherOpen = Math.max(0, tasks.filter(t => !t.done).length - shownOpen);
   return (
     <div className="tasks-page">
-      <div className="journal-header">
+      <div className="journal-header tasks-page-head">
         <div>
           <div className="journal-title">✅ Tasks</div>
-          <div className="memory-book-subtitle">Drag a task into Day, Week, or Month to move it there.</div>
+          <div className="memory-book-subtitle">
+            <span className="tasks-hint-wide">Drag a task into Day, Week, or Month to move it there.</span>
+            <span className="tasks-hint-phone">Use “Move to…” on a task to change when it’s due.</span>
+          </div>
         </div>
-        <div className="journal-streak">{tasks.filter(t => !t.done).length} open</div>
+        {/* counts what the three columns show; open tasks on other dates are mentioned separately */}
+        <div className="tasks-open-total">
+          <span className="journal-streak">{shownOpen} open</span>
+          {otherOpen > 0 && <small>+ {otherOpen} on other dates</small>}
+        </div>
       </div>
       <div className="task-period-board">
         {["day", "week", "month"].map(s => (
