@@ -17,10 +17,10 @@ test("Isolated Mini route keeps tasks/calendar and no finance action",()=>{
   assert.doesNotMatch(app,/budgetRecordSync|BudgetConflictReview|openExpenseRecorder/);
 });
 
-test("Budget and Overall screens are removed; budget records stay in the save with no database change",()=>{
+test("Budget and Overall screens and records are gone, with no database change",()=>{
   const app=read("components/TempoApp.jsx");
   assert.doesNotMatch(app,/BudgetApp|OverallPage|navigateBudgetPage/);
-  for (const k of ["budgetProfile","budgetAccounts","budgetLedgers","budgetBuckets","budgetTransactions"]) assert.match(app,new RegExp(`${k}: normalize`), k);
+  for (const k of ["budgetProfile","budgetAccounts","budgetLedgers","budgetBuckets","budgetTransactions"]) assert.doesNotMatch(app,new RegExp(k), k);
   assert.doesNotMatch(app,/hydrateBudgetJournal|flushBudgetJournalNow/);
 });
 

@@ -61,7 +61,7 @@ test("Mini's three cards collapse independently and persist only presentation pr
   assert.doesNotMatch(mini, /onExpense|expense recorder|budget recorder/i);
 });
 
-test("Check-in and Rhythm Stats are hidden without dropping historical records or Budget", () => {
+test("Check-in and Rhythm Stats are hidden without dropping historical records", () => {
   const shell = read("components/layout/AppShell.jsx");
   const today = read("components/today/TodayDashboard.jsx");
   const app = read("components/TempoApp.jsx");
@@ -76,8 +76,7 @@ test("Check-in and Rhythm Stats are hidden without dropping historical records o
   assert.doesNotMatch(app, /<DailyCheckInModal|<RhythmStatsPage/);
   assert.match(app, /setDailyCheckInsRaw/);
   assert.match(app, /dailyCheckIns: normalizeDailyCheckIns/);
-  // Budget screens were removed (2026-11-29) but budget records are still kept in the save
+  // Budget was removed (2026-11-29) and its records deleted on request (see budget-removed.test.mjs)
   assert.doesNotMatch(app, /<BudgetApp /);
-  assert.match(app, /budgetTransactions: normalizeBudgetTransactions\(budgetTransactions\)/);
   assert.match(app, /onPlanToday=\{\(\) => setDayPlan/);
 });

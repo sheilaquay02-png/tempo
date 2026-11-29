@@ -3,7 +3,7 @@
 Mini Tempo is an Electron shell displaying Tempo's task and calendar interface. It shares an authenticated web session with the Full Tempo window.
 
 - Mini Tempo: `/mini` (tasks, next event, task quick add, completion)
-- Full Tempo: `/` (all existing Tempo features, including Budget)
+- Full Tempo: `/` (all existing Tempo features)
 
 The former separate expense recorder window and tray action have been removed **from the desktop companion only**. Full Tempo retains its Budget features and transaction storage.
 
@@ -69,7 +69,7 @@ Output: `desktop/out/MiniTempo-Personal-win32-x64/MiniTempo-Personal.exe`. Keep 
 - Local window position and pin setting
 - No Mini budgeting surface or expense recorder IPC
 - No production release should occur without explicit approval and verification of HTTPS route, auth, and syncing
-- Existing Full Tempo Budget and Supabase transaction data are not removed by desktop packaging
+- Budget was removed from Tempo on 2026-11-29 (its saved records were deleted on request)
 
 ## Remaining release work
 

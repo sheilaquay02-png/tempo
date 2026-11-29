@@ -107,7 +107,7 @@ export function SettingsPanel({ onClose, fontSize, setFontSize, darkMode, setDar
           {/* Your data */}
           <div className="settings-section">
             <div className="settings-section-label">Your data</div>
-            <div className="settings-section-desc">Save a copy of all your Tempo data (events, tasks, budget and settings) as a file on this device. Tempo also keeps automatic copies in the cloud for the last 14 days.</div>
+            <div className="settings-section-desc">Save a copy of all your Tempo data (events, tasks and settings) as a file on this device. Tempo also keeps automatic copies in the cloud for the last 14 days.</div>
             <div className="settings-action-row">
               <button className="tf-save" onClick={onDownloadData}>⬇ Download my data</button>
             </div>
