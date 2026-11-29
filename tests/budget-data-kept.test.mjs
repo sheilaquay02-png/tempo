@@ -21,3 +21,9 @@ test("budget records are still loaded from, and written to, the save", () => {
   for (const field of ["budgetProfile", "budgetAccounts", "budgetLedgers", "budgetBuckets", "budgetTransactions"])
     assert.match(app, new RegExp(`${field}: normalize\\w+\\(${field}\\)`), `${field} in cloud settings`);
 });
+
+test("tidy-up: no Budget / Overall / mode-switch styles left, and no old streak/rhythm chips on the Calendar", () => {
+  for (const f of ["styles/tempoStyles.js", "styles/tempoLegacyInlineStyles.js", "styles/tempoMobileFooterPopupSafety.js", "styles/miniTempoReleaseStyles.js", "styles/tempoUiPolish.js"])
+    assert.doesNotMatch(readFileSync(f, "utf8"), /budget|overall-page|app-mode-/, f);
+  assert.doesNotMatch(app, /d streak<\/div>|Gentle rhythm/);
+});

@@ -4,7 +4,6 @@ import { readFileSync } from "node:fs";
 import { BUDGET_ACCOUNT_TYPES, DEFAULT_BUDGET_ACCOUNTS } from "../constants/budgetConstants.js";
 import { calculateBudgetAccountBalances, normalizeBudgetAccount } from "../utils/budgetPlanUtils.js";
 
-const css = readFileSync(new URL("../styles/tempoStyles.js", import.meta.url), "utf8");
 
 test("Phase 144 account types cover debit, credit, borrow, and invest skeleton groups", () => {
   for (const type of ["debit", "credit", "borrowed", "stock", "fund", "crypto", "real_estate", "wallet"]) {
@@ -15,13 +14,6 @@ test("Phase 144 account types cover debit, credit, borrow, and invest skeleton g
   assert.equal(account.icon, "👛");
   assert.equal(account.hideBalance, true);
   assert.equal(account.chartColor, "#abc");
-});
-
-test("Phase 144 account page styling includes mobile card/detail sheets", () => {
-  assert.match(css, /budget-account-card/);
-  assert.match(css, /budget-account-detail-card/);
-  assert.match(css, /budget-account-sheet-overlay/);
-  assert.match(css, /budget-account-edit-sheet/);
 });
 
 test("Phase 144 account balances still use Phase 143 transaction math", () => {

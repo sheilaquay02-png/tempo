@@ -14,11 +14,3 @@ test("Phase 145 budget page still keeps Budget V1 allocation balanced by default
   assert.equal(summary.protectedMonthly, 1475);
 });
 
-test("Phase 145 styles include plan grid, progress bars, and mobile layout", () => {
-  assert.match(styles, /budget-plan-header-card/);
-  assert.match(styles, /budget-plan-summary-grid/);
-  assert.match(styles, /budget-plan-card-grid/);
-  assert.match(styles, /budget-plan-bucket-card/);
-  assert.match(styles, /budget-plan-progress/);
-  assert.match(styles, /@media\(max-width:768px\)[\s\S]*budget-plan-card-grid/);
-});

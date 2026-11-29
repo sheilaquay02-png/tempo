@@ -583,9 +583,7 @@ export const tempoLegacyInlineCSS = `
 .tempo-loading-card{margin:auto!important;transform:translateY(-3vh)!important;}
 @media(max-width:768px){
   .journal-page,.rhythm-stats-page,.weekly-reset-page{background:linear-gradient(180deg,var(--bg),var(--bg3))!important;}
-  .journal-page .journal-header,
-  .rhythm-stats-page .phase-hero,
-  .weekly-reset-page .phase-hero{
+  .journal-page .journal-header,.rhythm-stats-page .phase-hero,.weekly-reset-page .phase-hero{
     background:var(--surface)!important;
     background-color:var(--surface)!important;
     opacity:1!important;
@@ -595,9 +593,7 @@ export const tempoLegacyInlineCSS = `
     z-index:120!important;
     isolation:isolate!important;
   }
-  .journal-page .journal-header::before,
-  .rhythm-stats-page .phase-hero::before,
-  .weekly-reset-page .phase-hero::before{
+  .journal-page .journal-header::before,.rhythm-stats-page .phase-hero::before,.weekly-reset-page .phase-hero::before{
     content:""!important;
     position:absolute!important;
     inset:0!important;
@@ -647,8 +643,7 @@ export const tempoLegacyInlineCSS = `
     justify-content:center!important;
     overflow:hidden!important;
   }
-  .memory-entry-overlay .entry-modal.memory-entry-modal,
-  .memory-settings-overlay .entry-modal.memory-settings-modal{
+  .memory-entry-overlay .entry-modal.memory-entry-modal,.memory-settings-overlay .entry-modal.memory-settings-modal{
     width:calc(100vw - 16px)!important;
     max-width:calc(100vw - 16px)!important;
     height:calc(100dvh - var(--mobile-nav-h) - 20px)!important;
@@ -752,15 +747,13 @@ html.dark body,body.dark{background:var(--dark-page)!important;}
   cursor:not-allowed!important;
   filter:saturate(.65);
 }
-.scrapbook-canvas-item.scrapbook-photo,
-.scrapbook-view-item.scrapbook-photo{
+.scrapbook-canvas-item.scrapbook-photo,.scrapbook-view-item.scrapbook-photo{
   background:rgba(255,255,255,.38);
   border-color:rgba(255,255,255,.76);
   box-shadow:0 12px 26px rgba(75,45,62,.16);
   overflow:hidden;
 }
-.scrapbook-canvas-photo,
-.scrapbook-view-photo{
+.scrapbook-canvas-photo,.scrapbook-view-photo{
   width:100%;
   height:100%;
   display:flex;
@@ -770,8 +763,7 @@ html.dark body,body.dark{background:var(--dark-page)!important;}
   border-radius:14px;
   background:rgba(255,255,255,.54);
 }
-.scrapbook-canvas-photo img,
-.scrapbook-view-photo img{
+.scrapbook-canvas-photo img,.scrapbook-view-photo img{
   width:100%;
   height:100%;
   object-fit:cover;
@@ -832,13 +824,11 @@ html.dark body,body.dark{background:var(--dark-page)!important;}
   border-radius:12px;
   display:block;
 }
-.dark .scrapbook-canvas-item.scrapbook-photo,
-.dark .scrapbook-view-item.scrapbook-photo{
+.dark .scrapbook-canvas-item.scrapbook-photo,.dark .scrapbook-view-item.scrapbook-photo{
   background:rgba(44,28,52,.66);
   border-color:rgba(var(--accent-rgb),.26);
 }
-.dark .scrapbook-canvas-photo,
-.dark .scrapbook-view-photo{
+.dark .scrapbook-canvas-photo,.dark .scrapbook-view-photo{
   background:rgba(255,255,255,.06);
 }
 .dark .scrapbook-photo-picker button{
@@ -876,11 +866,6 @@ html.dark body,body.dark{background:var(--dark-page)!important;}
   line-height:1!important;
 }
 .tempo-logo-emoji{display:inline!important;width:auto!important;height:auto!important;background:transparent!important;border:0!important;filter:none!important;transform:none!important;}
-
-
-/* ── Google Calendar sync settings ─────────────────────────────────────── */
-@media(max-width:640px){
-}
 
 
 /* ── Calendar editor modal + color selector ────────────────────────────── */
@@ -1040,12 +1025,6 @@ html.dark body,body.dark{background:var(--dark-page)!important;}
 .dark .calendar-source-chip,.dark .event-source-notice,.dark .event-template-strip,.dark .week-all-day-more{background:var(--dark-field)!important;border-color:rgba(var(--accent-rgb),.24)!important;}
 .dark .event-template-strip button{background:var(--dark-card)!important;border-color:rgba(var(--accent-rgb),.22)!important;}
 @media(max-width:760px){.calendar-source-filter-row{gap:5px}.calendar-source-chip{font-size:9px;padding:5px 7px}.event-template-strip>div{display:grid;grid-template-columns:1fr 1fr}.event-template-strip button{justify-content:center}.week-all-day-chip em,.all-day-source-pill{display:none}}
-
-
-
-
-@media(min-width:761px){
-}
 @media(max-width:560px){
   .today-top3-card .today-task-row{grid-template-columns:auto minmax(0,1fr) auto!important;align-items:flex-start!important;column-gap:8px!important;}
   .today-top3-card .today-task-row>div{min-width:0!important;grid-column:2!important;}
@@ -1177,15 +1156,14 @@ html.dark body,body.dark{background:var(--dark-page)!important;}
 .settings-section-label.small{font-size:11px;margin-top:12px;}
 
 /* ── Final journal decorator coordinate + scroll fix ────────────────── */
-html.tempo-modal-locked, body.tempo-modal-locked{
+html.tempo-modal-locked,body.tempo-modal-locked{
   overflow:hidden!important;
   overscroll-behavior:none!important;
 }
 body.tempo-modal-locked{
   touch-action:none!important;
 }
-.modal-overlay[aria-label="View journal entry"],
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"]{
+.modal-overlay[aria-label="View journal entry"],.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"]{
   position:fixed!important;
   inset:0!important;
   width:100vw!important;
@@ -1199,8 +1177,7 @@ body.tempo-modal-locked{
   overscroll-behavior:none!important;
   touch-action:none!important;
 }
-.modal-overlay[aria-label="View journal entry"] .entry-view-modal,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating{
+.modal-overlay[aria-label="View journal entry"] .entry-view-modal,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating{
   position:relative!important;
   width:min(560px,calc(100vw - 24px))!important;
   max-width:min(560px,calc(100vw - 24px))!important;
@@ -1228,8 +1205,7 @@ body.tempo-modal-locked{
   height:calc(100dvh - 284px - env(safe-area-inset-bottom,0px))!important;
   max-height:calc(100dvh - 284px - env(safe-area-inset-bottom,0px))!important;
 }
-.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header{
+.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header{
   position:relative!important;
   z-index:120!important;
   flex:0 0 auto!important;
@@ -1242,24 +1218,17 @@ body.tempo-modal-locked{
   box-shadow:0 8px 20px rgba(80,44,64,.08)!important;
   pointer-events:auto!important;
 }
-.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header button,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header button{
+.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header button,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header button{
   pointer-events:auto!important;
   position:relative!important;
   z-index:130!important;
 }
-.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header .modal-close,
-.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header .tf-save,
-.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header .tf-cancel,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header .modal-close,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header .tf-save,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header .tf-cancel{
+.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header .modal-close,.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header .tf-save,.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header .tf-cancel,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header .modal-close,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header .tf-save,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header .tf-cancel{
   display:inline-flex!important;
   visibility:visible!important;
   opacity:1!important;
 }
-.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-view-body,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-body{
+.modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-view-body,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-body{
   position:relative!important;
   z-index:5!important;
   flex:1 1 auto!important;
@@ -1286,8 +1255,7 @@ body.tempo-modal-locked{
   position:relative!important;
   z-index:2!important;
 }
-.entry-view-scroll-content .journal-decoration-layer,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-scroll-content .journal-decoration-layer{
+.entry-view-scroll-content .journal-decoration-layer,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-scroll-content .journal-decoration-layer{
   position:absolute!important;
   inset:0!important;
   width:100%!important;
@@ -1299,8 +1267,7 @@ body.tempo-modal-locked{
   border-radius:0 0 30px 30px!important;
   touch-action:none!important;
 }
-.entry-view-scroll-content .journal-decoration-layer:not(.journal-decoration-editing),
-.entry-view-scroll-content .journal-decoration-layer:not(.journal-decoration-editing) .journal-decoration-item{
+.entry-view-scroll-content .journal-decoration-layer:not(.journal-decoration-editing),.entry-view-scroll-content .journal-decoration-layer:not(.journal-decoration-editing) .journal-decoration-item{
   pointer-events:none!important;
 }
 .entry-view-scroll-content .journal-decoration-layer.journal-decoration-editing{
@@ -1315,9 +1282,7 @@ body.tempo-modal-locked{
   box-sizing:border-box!important;
   transform-origin:center center!important;
 }
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .journal-decoration-tool-card,
-.journal-decoration-bottom-sheet.journal-decoration-tool-card{
+.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .journal-decoration-tool-card,.journal-decoration-bottom-sheet.journal-decoration-tool-card{
   position:fixed!important;
   left:50%!important;
   right:auto!important;
@@ -1346,8 +1311,7 @@ body.tempo-modal-locked{
   transition:transform .24s ease,max-height .24s ease!important;
   touch-action:pan-y!important;
 }
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.collapsed,
-.journal-decoration-bottom-sheet.journal-decoration-tool-card.collapsed{
+.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.collapsed,.journal-decoration-bottom-sheet.journal-decoration-tool-card.collapsed{
   transform:translateX(-50%) translateY(calc(100% - 62px))!important;
   max-height:72px!important;
   overflow:hidden!important;
@@ -1357,22 +1321,17 @@ body.tempo-modal-locked{
   cursor:grab!important;
 }
 .journal-decoration-sheet-handle:active{cursor:grabbing!important;}
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-tool-card button,
-.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-sheet-handle,
-.journal-decoration-tool-card button,
-.journal-decoration-sheet-handle{
+.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-tool-card button,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-sheet-handle,.journal-decoration-tool-card button,.journal-decoration-sheet-handle{
   pointer-events:auto!important;
 }
 @media(max-width:768px){
-  .modal-overlay[aria-label="View journal entry"],
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"]{
+  .modal-overlay[aria-label="View journal entry"],.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"]{
     inset:0 0 var(--mobile-nav-h,78px) 0!important;
     height:calc(100dvh - var(--mobile-nav-h,78px))!important;
     padding:8px!important;
     align-items:center!important;
   }
-  .modal-overlay[aria-label="View journal entry"] .entry-view-modal,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating{
+  .modal-overlay[aria-label="View journal entry"] .entry-view-modal,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating{
     width:calc(100vw - 16px)!important;
     max-width:calc(100vw - 16px)!important;
     height:calc(100dvh - var(--mobile-nav-h,78px) - 16px)!important;
@@ -1384,13 +1343,9 @@ body.tempo-modal-locked{
     height:calc(100dvh - var(--mobile-nav-h,78px) - 250px - env(safe-area-inset-bottom,0px))!important;
     max-height:calc(100dvh - var(--mobile-nav-h,78px) - 250px - env(safe-area-inset-bottom,0px))!important;
   }
-  .modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header{border-radius:24px 24px 0 0!important;}
-  .modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-view-body,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-body{border-radius:0 0 24px 24px!important;}
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .journal-decoration-tool-card,
-  .journal-decoration-bottom-sheet.journal-decoration-tool-card{
+  .modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header{border-radius:24px 24px 0 0!important;}
+  .modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-view-body,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-body{border-radius:0 0 24px 24px!important;}
+  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .journal-decoration-tool-card,.journal-decoration-bottom-sheet.journal-decoration-tool-card{
     left:0!important;
     right:0!important;
     bottom:var(--mobile-nav-h,78px)!important;
@@ -1400,8 +1355,7 @@ body.tempo-modal-locked{
     max-height:242px!important;
     border-radius:26px 26px 0 0!important;
   }
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.collapsed,
-  .journal-decoration-bottom-sheet.journal-decoration-tool-card.collapsed{
+  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.collapsed,.journal-decoration-bottom-sheet.journal-decoration-tool-card.collapsed{
     transform:translateY(calc(100% - 62px))!important;
   }
 }
@@ -1411,10 +1365,7 @@ body.tempo-modal-locked{
 
 /* Mobile: decorations can be viewed, but decoration editing is desktop-only. */
 @media(max-width:768px){
-  .decorate-entry-btn,
-  .decorate-after-save-overlay,
-  .journal-decoration-bottom-sheet,
-  .journal-decoration-tool-card{display:none!important;}
+  .decorate-entry-btn,.decorate-after-save-overlay,.journal-decoration-bottom-sheet,.journal-decoration-tool-card{display:none!important;}
 }
 
 
@@ -1423,29 +1374,21 @@ body.tempo-modal-locked{
 .modal-overlay[aria-label="View journal entry"] .entry-view-scroll-content{min-width:0!important;width:100%!important;box-sizing:border-box!important;}
 
 @media(max-width:768px){
-  .modal-overlay[aria-label="View journal entry"],
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"]{align-items:flex-start!important;justify-content:center!important;inset:0 0 var(--mobile-nav-h,78px) 0!important;height:calc(100dvh - var(--mobile-nav-h,78px))!important;padding:calc(env(safe-area-inset-top,0px) + 6px) 7px 8px!important;overflow:hidden!important;}
-  .modal-overlay[aria-label="View journal entry"] .entry-view-modal,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating{width:min(560px,calc(100vw - 14px))!important;max-width:min(560px,calc(100vw - 14px))!important;height:calc(100dvh - var(--mobile-nav-h,78px) - env(safe-area-inset-top,0px) - 14px)!important;max-height:calc(100dvh - var(--mobile-nav-h,78px) - env(safe-area-inset-top,0px) - 14px)!important;min-height:0!important;margin:0 auto!important;border-radius:22px!important;overflow:hidden!important;font-size:12px!important;}
+  .modal-overlay[aria-label="View journal entry"],.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"]{align-items:flex-start!important;justify-content:center!important;inset:0 0 var(--mobile-nav-h,78px) 0!important;height:calc(100dvh - var(--mobile-nav-h,78px))!important;padding:calc(env(safe-area-inset-top,0px) + 6px) 7px 8px!important;overflow:hidden!important;}
+  .modal-overlay[aria-label="View journal entry"] .entry-view-modal,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating{width:min(560px,calc(100vw - 14px))!important;max-width:min(560px,calc(100vw - 14px))!important;height:calc(100dvh - var(--mobile-nav-h,78px) - env(safe-area-inset-top,0px) - 14px)!important;max-height:calc(100dvh - var(--mobile-nav-h,78px) - env(safe-area-inset-top,0px) - 14px)!important;min-height:0!important;margin:0 auto!important;border-radius:22px!important;overflow:hidden!important;font-size:12px!important;}
   .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating{top:auto!important;left:auto!important;transform:none!important;position:relative!important;}
-  .modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header{padding:11px 13px!important;min-height:58px!important;gap:8px!important;border-radius:22px 22px 0 0!important;}
+  .modal-overlay[aria-label="View journal entry"] .entry-view-modal .entry-modal-header,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-modal-header{padding:11px 13px!important;min-height:58px!important;gap:8px!important;border-radius:22px 22px 0 0!important;}
   .modal-overlay[aria-label="View journal entry"] .entry-modal-date{font-size:14px!important;letter-spacing:.01em!important;line-height:1.15!important;}
   .modal-overlay[aria-label="View journal entry"] .entry-view-mood{font-size:11px!important;line-height:1.1!important;}
-  .modal-overlay[aria-label="View journal entry"] .entry-modal-header .tf-save,
-  .modal-overlay[aria-label="View journal entry"] .entry-modal-header .tf-cancel{min-height:32px!important;padding:7px 11px!important;font-size:10px!important;white-space:nowrap!important;}
+  .modal-overlay[aria-label="View journal entry"] .entry-modal-header .tf-save,.modal-overlay[aria-label="View journal entry"] .entry-modal-header .tf-cancel{min-height:32px!important;padding:7px 11px!important;font-size:10px!important;white-space:nowrap!important;}
   .modal-overlay[aria-label="View journal entry"] .entry-modal-header .modal-close{width:32px!important;height:32px!important;min-width:32px!important;}
-  .modal-overlay[aria-label="View journal entry"] .entry-view-body,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-body{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;border-radius:0 0 22px 22px!important;}
+  .modal-overlay[aria-label="View journal entry"] .entry-view-body,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-body{flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;border-radius:0 0 22px 22px!important;}
   .modal-overlay[aria-label="View journal entry"] .entry-view-section{padding:11px 13px!important;min-height:auto!important;}
   .modal-overlay[aria-label="View journal entry"] .entry-section-title{font-size:8.8px!important;letter-spacing:.16em!important;margin-bottom:8px!important;}
-  .modal-overlay[aria-label="View journal entry"] .memory-tag-chip,
-  .modal-overlay[aria-label="View journal entry"] .activity-chip{font-size:10px!important;padding:6px 10px!important;min-height:30px!important;}
+  .modal-overlay[aria-label="View journal entry"] .memory-tag-chip,.modal-overlay[aria-label="View journal entry"] .activity-chip{font-size:10px!important;padding:6px 10px!important;min-height:30px!important;}
   .modal-overlay[aria-label="View journal entry"] .highlight-view-grid{gap:8px!important;}
   .modal-overlay[aria-label="View journal entry"] .highlight-view-grid>div{padding:9px 10px!important;border-radius:13px!important;}
-  .modal-overlay[aria-label="View journal entry"] .highlight-view-grid strong,
-  .modal-overlay[aria-label="View journal entry"] .entry-view-note,
-  .modal-overlay[aria-label="View journal entry"] .gratitude-view-item{font-size:12px!important;line-height:1.38!important;}
+  .modal-overlay[aria-label="View journal entry"] .highlight-view-grid strong,.modal-overlay[aria-label="View journal entry"] .entry-view-note,.modal-overlay[aria-label="View journal entry"] .gratitude-view-item{font-size:12px!important;line-height:1.38!important;}
   .modal-overlay[aria-label="View journal entry"] .daily-score-card{padding:10px!important;border-radius:16px!important;min-height:0!important;}
   .modal-overlay[aria-label="View journal entry"] .daily-score-main{min-width:78px!important;}
   .modal-overlay[aria-label="View journal entry"] .daily-score-rank{font-size:26px!important;}
@@ -1456,8 +1399,7 @@ body.tempo-modal-locked{
   .modal-overlay[aria-label="View journal entry"] .completed-task-meta{font-size:9px!important;}
   .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .entry-view-modal.decorating .entry-view-body{padding-bottom:52px!important;}
   .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.journal-decoration-tool-card{left:0!important;right:0!important;bottom:var(--mobile-nav-h,78px)!important;width:100%!important;max-width:100%!important;max-height:248px!important;border-radius:22px 22px 0 0!important;transform:translateY(0)!important;}
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.journal-decoration-tool-card.collapsed,
-  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.journal-decoration-tool-card[data-open="false"]{transform:translateY(calc(100% - 54px))!important;max-height:58px!important;}
+  .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.journal-decoration-tool-card.collapsed,.modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-bottom-sheet.journal-decoration-tool-card[data-open="false"]{transform:translateY(calc(100% - 54px))!important;max-height:58px!important;}
   .modal-overlay.journal-decorating-overlay[aria-label="View journal entry"] .journal-decoration-sheet-handle{min-height:48px!important;}
 }
 
