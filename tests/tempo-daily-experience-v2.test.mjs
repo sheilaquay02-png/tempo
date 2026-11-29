@@ -76,6 +76,8 @@ test("Check-in and Rhythm Stats are hidden without dropping historical records o
   assert.doesNotMatch(app, /<DailyCheckInModal|<RhythmStatsPage/);
   assert.match(app, /setDailyCheckInsRaw/);
   assert.match(app, /dailyCheckIns: normalizeDailyCheckIns/);
-  assert.match(app, /<BudgetApp activePage=\{budgetPage\}/);
+  // Budget screens were removed (2026-11-29) but budget records are still kept in the save
+  assert.doesNotMatch(app, /<BudgetApp /);
+  assert.match(app, /budgetTransactions: normalizeBudgetTransactions\(budgetTransactions\)/);
   assert.match(app, /onPlanToday=\{\(\) => setDayPlan/);
 });

@@ -17,10 +17,10 @@ test("Isolated Mini route keeps tasks/calendar and no finance action",()=>{
   assert.doesNotMatch(app,/budgetRecordSync|BudgetConflictReview|openExpenseRecorder/);
 });
 
-test("Legacy Full Tempo budget app is still referenced without database migration",()=>{
+test("Budget and Overall screens are removed; budget records stay in the save with no database change",()=>{
   const app=read("components/TempoApp.jsx");
-  assert.match(app,/import \{ BudgetApp, OverallPage \}/);
-  assert.match(app,/<BudgetApp activePage=\{budgetPage\}/);
+  assert.doesNotMatch(app,/BudgetApp|OverallPage|navigateBudgetPage/);
+  for (const k of ["budgetProfile","budgetAccounts","budgetLedgers","budgetBuckets","budgetTransactions"]) assert.match(app,new RegExp(`${k}: normalize`), k);
   assert.doesNotMatch(app,/hydrateBudgetJournal|flushBudgetJournalNow/);
 });
 

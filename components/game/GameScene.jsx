@@ -153,7 +153,6 @@ export default function GameScene({ scene = "room", variant = "full", tasks = []
     if (tap.action === "night") { setNight(n => (tap.name === "Bed" ? true : !n)); setHint(tap.name === "Bed" ? "Goodnight! Walk or press Day to get up." : "Lamp switched."); return; }
     if (tap.action === "dogs") { apiRef.current?.celebrate(); play("woof"); setHint("The dogs came running!"); return; }
     if (tap.action === "note") { setHint(tap.note || tap.name); return; }
-    if (tap.action === "budget") { onOpenPage?.("budget", tap.budgetPage || "home"); return; }
     if (["today", "tasks", "calendar", "store", "pets", "petshop", "library", "townhall", "bank"].includes(tap.action)) { play("pop"); setPanel(tap.action); return; } // stay in the game
     if (["room", "town", "cafe"].includes(tap.action)) { play("door"); onOpenPage?.(tap.action); }
   };

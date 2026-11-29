@@ -18,8 +18,8 @@ test("sync status on phones is a dot on Menu, not a banner over the page", () =>
   assert.match(css, /\.mobile-sync-strip\{display:none!important;\}/);
 });
 
-test("menu: labelled modes, one highlight, no gap", () => {
-  assert.match(shell, /<span className="app-mode-label">\{mode\.label\}<\/span>/);
+test("menu: no mode switch (Tempo is schedule only), one highlight, no gap", () => {
+  assert.doesNotMatch(shell, /AppModeSwitch|app-mode-btn|budget-mobile-nav/);
   assert.doesNotMatch(shell, /mobile-nav-btn \$\{sidebarOpen \? "active" : ""\}/);
   assert.match(css, /\.sidebar \.sidebar-nav\{flex:0 0 auto!important;\}/);
 });
@@ -38,11 +38,9 @@ test("tasks: card header, phone hint, counts match the columns, finished tasks c
   assert.equal((tasks.match(/\{!t\.done && cardScope !== /g) || []).length, 3);
 });
 
-test("budget and Overall: names clear of ✎, plain Overall wording", () => {
-  const budget = read("components/budget/BudgetApp.jsx");
-  const overall = budget.slice(budget.indexOf("export function OverallPage"));
-  assert.doesNotMatch(overall, /skeleton ready|Budget V1|combined shell/);
-  assert.match(css, /\.budget-home-card-record strong\{display:block;padding:0 24px!important;/);
+test("Budget and Overall screens are gone from the app", async () => {
+  const { existsSync } = await import("node:fs");
+  assert.equal(existsSync("components/budget/BudgetApp.jsx"), false);
 });
 
 test("settings: one time format, compact categories, Sync debug hidden, one app font", () => {

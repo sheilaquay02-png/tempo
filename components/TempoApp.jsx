@@ -8,7 +8,6 @@ import { tempoLegacyInlineCSS } from "../styles/tempoLegacyInlineStyles";
 import { tempoMobileFooterPopupSafetyCSS } from "../styles/tempoMobileFooterPopupSafety";
 import { DailyStartupModal } from "./shared/DisplayComponents";
 import { AppSidebar, CalendarTopbar, MobileBottomNav, TempoLoadingScreen } from "./layout/AppShell";
-import { BudgetApp, OverallPage } from "./budget/BudgetApp";
 import { MiniTempoPanel } from "./mini/MiniTempoPanel";
 import { nextUpcomingEvent } from "../utils/miniTempoDaily";
 import { miniTempoCSS } from "../styles/miniTempoReleaseStyles";
@@ -79,7 +78,6 @@ import {
   DEFAULT_BUDGET_TRANSACTIONS,
 } from "../constants/budgetConstants";
 import {
-  calculateBudgetSummary,
   normalizeBonusAllocationRules,
   normalizeBudgetAccounts,
   normalizeBudgetBuckets,
@@ -299,7 +297,6 @@ export default function App({ windowMode = "full" }) {
   const [miniScene, setMiniScene]   = useState("room"); // Mini Tempo room view: "room" | "town" | "cafe"
   const [page, setPage]             = useState("today"); // "today" | "calendar" | "tasks" | "room" | "town" | "cafe"
   const [appMode, setAppModeRaw]    = useState(() => load(`${uk}_app_mode`, "schedule"));
-  const [budgetPage, setBudgetPage] = useState("home");
   const [taskScope, setTaskScope]   = useState("day");
   const [taskPeriodDate, setTaskPeriodDate] = useState(new Date(TODAY));
   const [events, setEvRaw]          = useState(() => reviveEvents(load(`${uk}_ev`, INIT_EVENTS)));
@@ -3144,14 +3141,8 @@ export default function App({ windowMode = "full" }) {
     sun.setDate(mon.getDate() + 6);
     return `${formatWithDisplayTimezone(mon, { month: "short", day: "numeric" })} – ${formatWithDisplayTimezone(sun, { month: "short", day: "numeric" })}`;
   })() : formatWithDisplayTimezone(viewDate, { month: "long", year: "numeric" });
-  const budgetSummary = calculateBudgetSummary({
-    profile: budgetProfile,
-    accounts: budgetAccounts,
-    ledgers: budgetLedgers,
-    buckets: budgetBuckets,
-    transactions: budgetTransactions,
-  });
-  const overallRhythmSummary = buildRhythmStatsSnapshot({ tasks, habits, habitCompletions, journal, dailyCheckIns, tomorrowResets, weeklyResets, categories });
+  // Budget and Overall were removed from the app (2026-11-29). Budget records still load and save untouched
+  // with the rest of your data (and are in Download my data); they're just no longer shown.
 
   function navigateFromSidebar(nextPage) {
     setAppMode("schedule");
@@ -3163,16 +3154,6 @@ export default function App({ windowMode = "full" }) {
     setAppMode("schedule");
     setPage(["today", "calendar", "tasks", "room", "town"].includes(nextPage) ? nextPage : "today");
     setSidebarOpen(false);
-  }
-
-  function navigateBudgetPage(nextPage) {
-    const safePage = ["home", "account", "transactions", "budget", "settings"].includes(nextPage) ? nextPage : "home";
-    if (appMode !== "budget") {
-      setAppModeRaw("budget");
-      persistBudgetSettings({ appMode: "budget" });
-    }
-    setBudgetPage(safePage);
-    closeSidebarOnMobile();
   }
 
   function shiftCalendarRange(direction) {
@@ -3197,7 +3178,7 @@ export default function App({ windowMode = "full" }) {
           onOpenEvent={event=>openFullTempo(`/?page=calendar&eventId=${encodeURIComponent(event.id)}`)}
           onFull={openFullTempo}
           renderRoom={() => <GameScene key={miniScene} scene={miniScene} variant="compact" game={game} tasks={tasks} events={todayDashboardEvents} calendarEvents={events.filter(eventSourceVisible)} onToggleTask={toggleTask} onAddTask={addQuickTodayTask}
-            onOpenPage={p => { if (p === "room" || p === "town" || p === "cafe") setMiniScene(p); else openFullTempo(p === "budget" ? "/" : `/?page=${p}`); }} />} />
+            onOpenPage={p => { if (p === "room" || p === "town" || p === "cafe") setMiniScene(p); else openFullTempo(`/?page=${p}`); }} />} />
       ) : (
       <>
       <div className="app">
@@ -3211,11 +3192,7 @@ export default function App({ windowMode = "full" }) {
           lastSyncedAt={lastSyncedAt}
           onForceSync={forceSyncNow}
           page={page}
-          appMode={appMode}
-          budgetPage={budgetPage}
-          onAppModeChange={setAppMode}
           onNavigate={navigateFromSidebar}
-          onNavigateBudgetPage={navigateBudgetPage}
 
           onOpenSettings={() => { setSettingsOpen(true); closeSidebarOnMobile(); }}
           calendars={displayCalendars}
@@ -3230,15 +3207,10 @@ export default function App({ windowMode = "full" }) {
         <button type="button" className={`mobile-sidebar-scrim ${sidebarOpen ? "open" : ""}`} aria-label="Close menu" onClick={() => setSidebarOpen(false)} />
 
         <div className="main">
-          {appMode === "budget" ? (
-            <BudgetApp activePage={budgetPage} profile={budgetProfile} accounts={budgetAccounts} ledgers={budgetLedgers} buckets={budgetBuckets} transactions={budgetTransactions} onProfileChange={setBudgetProfile} onAccountsChange={setBudgetAccounts} onLedgersChange={setBudgetLedgers} onBucketsChange={setBudgetBuckets} onTransactionsChange={setBudgetTransactions} />
-          ) : appMode === "overall" ? (
-            <OverallPage budgetSummary={budgetSummary} rhythmSummary={overallRhythmSummary} />
-          ) : page === "today" ? (
+          {page === "today" ? (
             <TodayLitePage summary={dailyStartupSummary} events={todayDashboardEvents} tasks={tasks} affirmations={affirmations} categories={categories} onOpenCalendar={() => setPage("calendar")} onOpenTasks={() => setPage("tasks")} onOpenRoom={() => setPage("room")} onPlanToday={() => setDayPlan(buildDailyPlan(TODAY))} onToggleTask={toggleTask} onEditTask={setSelectedTask} />
           ) : page === "room" || page === "town" || page === "cafe" ? (
-            <GameScene key={page} scene={page} variant="full" onBack={() => setPage("today")} game={game} onGameChange={updateGame} tasks={tasks} events={todayDashboardEvents} calendarEvents={events.filter(eventSourceVisible)} onToggleTask={toggleTask} onAddTask={addQuickTodayTask} onOpenPage={(p, sub) => {
-              if (p === "budget") { navigateBudgetPage(sub); return; }
+            <GameScene key={page} scene={page} variant="full" onBack={() => setPage("today")} game={game} onGameChange={updateGame} tasks={tasks} events={todayDashboardEvents} calendarEvents={events.filter(eventSourceVisible)} onToggleTask={toggleTask} onAddTask={addQuickTodayTask} onOpenPage={p => {
               setPage(p); if (p === "tasks") setTaskScope("day"); if (p === "calendar") setView("day");
             }} />
           ) : page === "tasks" ? (
@@ -3371,8 +3343,6 @@ export default function App({ windowMode = "full" }) {
       <MobileBottomNav
         sidebarOpen={sidebarOpen}
         page={page}
-        appMode={appMode}
-        budgetPage={budgetPage}
         syncStatus={syncStatus}
         pendingLocalChanges={pendingLocalChanges}
         lastSyncedAt={lastSyncedAt}
@@ -3381,7 +3351,6 @@ export default function App({ windowMode = "full" }) {
         onNavigateToday={() => navigateFromMobileNav("today")}
         onNavigateCalendar={() => { navigateFromMobileNav("calendar"); setView("day"); }}
         onNavigateTasks={() => { navigateFromMobileNav("tasks"); setTaskScope("day"); }}
-        onNavigateBudgetPage={navigateBudgetPage}
       />
 
       {toast && <div className="tempo-toast" onAnimationEnd={() => setToast(null)}>{typeof toast === "string" ? toast : toast.text}</div>}

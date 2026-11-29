@@ -132,11 +132,11 @@ test("every picture the room and town use is shipped in public/game", () => {
 });
 
 test("taps only open existing pages or scene-only effects", () => {
-  const allowed = new Set(["today", "tasks", "calendar", "budget", "store", "petshop", "pets", "cafe", "room", "town", "night", "dogs", "note", "library", "townhall", "bank"]);
+  const allowed = new Set(["today", "tasks", "calendar", "store", "petshop", "pets", "cafe", "room", "town", "night", "dogs", "note", "library", "townhall", "bank"]);
   for (const o of [...ROOM_LAYOUT.objects, ...TOWN_LAYOUT.objects]) if (o.tap) {
     assert.ok(allowed.has(o.tap.action), `${o.id} → ${o.tap.action}`);
     if (o.tap.action === "note") assert.ok(o.tap.note, `${o.id} needs a note`);
   }
-  // Budget shortcuts go through the app's own budget navigation
-  assert.match(app, /if \(p === "budget"\) \{ navigateBudgetPage\(sub\); return; \}/);
+  // Budget was removed from Tempo: nothing in the game opens it
+  assert.doesNotMatch(app, /p === "budget"/);
 });
