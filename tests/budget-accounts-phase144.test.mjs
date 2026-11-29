@@ -4,20 +4,7 @@ import { readFileSync } from "node:fs";
 import { BUDGET_ACCOUNT_TYPES, DEFAULT_BUDGET_ACCOUNTS } from "../constants/budgetConstants.js";
 import { calculateBudgetAccountBalances, normalizeBudgetAccount } from "../utils/budgetPlanUtils.js";
 
-const budgetApp = readFileSync(new URL("../components/budget/BudgetApp.jsx", import.meta.url), "utf8");
 const css = readFileSync(new URL("../styles/tempoStyles.js", import.meta.url), "utf8");
-
-test("Phase 144 account page follows the account overview/detail skeleton", () => {
-  assert.match(budgetApp, /function BudgetAccountPage/);
-  assert.match(budgetApp, /budget-account-networth-card/);
-  assert.match(budgetApp, /budget-account-card-grid/);
-  assert.match(budgetApp, /AccountDetailView/);
-  assert.match(budgetApp, /AccountEditPopup/);
-  assert.match(budgetApp, /AccountAddSheet/);
-  assert.doesNotMatch(budgetApp, /budget-account-transfer-fab/);
-  assert.match(budgetApp, /onOpenTransfer/);
-  assert.match(budgetApp, /Add Account/);
-});
 
 test("Phase 144 account types cover debit, credit, borrow, and invest skeleton groups", () => {
   for (const type of ["debit", "credit", "borrowed", "stock", "fund", "crypto", "real_estate", "wallet"]) {

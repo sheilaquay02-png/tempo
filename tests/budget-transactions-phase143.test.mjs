@@ -10,8 +10,6 @@ import {
 } from "../utils/budgetPlanUtils.js";
 import { BUDGET_TRANSACTION_TYPES, DEFAULT_BUDGET_ACCOUNTS, DEFAULT_BUDGET_BUCKETS, DEFAULT_BUDGET_PROFILE } from "../constants/budgetConstants.js";
 
-const budgetApp = readFileSync(new URL("../components/budget/BudgetApp.jsx", import.meta.url), "utf8");
-const tempoApp = readFileSync(new URL("../components/TempoApp.jsx", import.meta.url), "utf8");
 
 test("Phase 143 supports expense, income, and transfer transaction normalization", () => {
   assert.deepEqual(BUDGET_TRANSACTION_TYPES, ["expense", "income", "transfer"]);
@@ -53,16 +51,3 @@ test("Phase 143 bucket spending maps expenses to editable budget buckets", () =>
   assert.equal(spending.transport, 15);
 });
 
-test("Phase 143 UI wires transaction entry and persistence setter", () => {
-  assert.match(budgetApp, /BudgetTransactionForm/);
-  assert.match(budgetApp, /Record transaction/);
-  assert.match(budgetApp, /onTransactionsChange/);
-  assert.match(budgetApp, /calculateBudgetAccountBalances/);
-  assert.match(budgetApp, /budget-calendar-real/);
-  assert.match(budgetApp, /aria-label=\{`Record expense for/);
-  assert.match(budgetApp, /aria-label=\{`Record income for/);
-  assert.match(budgetApp, /openHomeTransaction/);
-  assert.match(budgetApp, /showCancel/);
-  assert.match(tempoApp, /const setBudgetTransactions = value =>/);
-  assert.match(tempoApp, /onTransactionsChange=\{setBudgetTransactions\}/);
-});

@@ -37,9 +37,6 @@ export const tempoUiPolishCSS = `
 @media(max-width:768px){ .sidebar-sync-under-user .sync-pill{display:inline-flex!important;max-width:100%!important;} }
 
 /* ── Menu ──────────────────────────────────────────────────────────────── */
-/* the three modes have words under their icons */
-.app-mode-btn{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;}
-.app-mode-label{font-size:10px;font-weight:800;letter-spacing:.02em;line-height:1;color:inherit;}
 /* no empty gap: My Calendars follows straight after the pages */
 .sidebar .sidebar-nav{flex:0 0 auto!important;}
 .sidebar .sidebar-cals{flex:1 1 auto!important;max-height:none!important;}
@@ -78,19 +75,6 @@ export const tempoUiPolishCSS = `
   .tasks-hint-wide{display:none;}
   .tasks-hint-phone{display:inline;}
   .tasks-page .tasks-page-head{margin:10px 0 0!important;padding:14px!important;}
-}
-
-/* ── Budget (phones) ───────────────────────────────────────────────────── */
-/* the ✎ button no longer covers card names */
-.budget-home-card-record strong{display:block;padding:0 24px!important;overflow-wrap:anywhere;}
-@media(max-width:768px){
-  .budget-home-card-record strong{font-size:13px!important;line-height:1.2!important;padding:0 22px!important;}
-  .budget-home-card-edit{width:26px!important;height:26px!important;font-size:12px!important;top:6px!important;right:6px!important;}
-  /* ledger name on its own line; month and arrows on one line below */
-  .budget-home-month-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:stretch!important;gap:8px!important;}
-  .budget-ledger-home-select{width:100%!important;max-width:none!important;}
-  .budget-home-month-switcher{justify-content:center!important;}
-  .budget-home-month-switcher strong{white-space:nowrap!important;}
 }
 
 /* ── Settings ──────────────────────────────────────────────────────────── */

@@ -40,12 +40,12 @@ test("the app counts the first task of the day toward the streak", () => {
   assert.match(read("components/TempoApp.jsx"), /return before\.done \? next : rewardStreakDay\(next\);/);
 });
 
-test("town buildings: Library = done diary, Town Hall = streak, Bank = blossoms (Budget still one tap away)", () => {
+test("town buildings: Library = done diary, Town Hall = streak, Bank = blossoms", () => {
   const act = id => TOWN_LAYOUT.objects.find(o => o.id === id).tap.action;
   assert.equal(act("library"), "library"); assert.equal(act("town_hall"), "townhall"); assert.equal(act("bank"), "bank");
   const panels = read("components/game/GamePanels.jsx");
   assert.match(panels, /function LibraryBody/); assert.match(panels, /function TownHallBody/); assert.match(panels, /function BankBody/);
-  assert.match(panels, /kind === "bank" \? onOpenPage\?\.\("budget", "home"\)/);
+  assert.doesNotMatch(panels, /Open Budget|onOpenPage\?\.\("budget"/);
 });
 
 test("soft sounds: made in the browser, quiet, with a remembered mute switch", () => {

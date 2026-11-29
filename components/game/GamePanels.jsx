@@ -11,7 +11,7 @@ import { badgeProgress, badgeImage, BADGE_GROUPS } from "../../lib/game/badges";
 const { TODAY, taskCompletedDateKey, localDateFromKey, taskBelongsToPeriod, expandRecurring, eventOccursOnDay, dayStart, addDaysSafe, sameDay, fmt, fmtDate } = Core;
 
 const TITLES = { today: "🌤️ Today", tasks: "✅ Tasks", calendar: "🗓️ Calendar", store: "🛍️ General Store", storage: "🧺 Your storage", petshop: "🐾 Pet Shop", pets: "🎀 Dress up the dogs", library: "📚 Library · your done diary", townhall: "🏛️ Town Hall · streak & badges", bank: "🏦 Blossom Bank" };
-const FULL = { today: "Open Today", tasks: "Open all tasks", calendar: "Open full calendar", bank: "Open Budget" };
+const FULL = { today: "Open Today", tasks: "Open all tasks", calendar: "Open full calendar" };
 
 export function GamePanel({ kind, tasks = [], calendarEvents = [], onToggleTask, onAddTask, onOpenPage, onClose, blossoms = 0, storeItems = [], owned = {}, onBuy, storage = {}, furniture = {}, onPlace, accessories = [], dogs = [], pets = {}, canChange = false, onBuyAccessory, onWear, game = null, names = {} }) {
   const ref = useRef(null);
@@ -48,7 +48,7 @@ export function GamePanel({ kind, tasks = [], calendarEvents = [], onToggleTask,
           {kind === "bank" && <BankBody game={game} names={names} />}
         </div>
         {FULL[kind] && <footer className="cozy-panel-foot">
-          <button onClick={() => (kind === "bank" ? onOpenPage?.("budget", "home") : onOpenPage?.(kind))}>{FULL[kind]} ↗</button>
+          <button onClick={() => onOpenPage?.(kind)}>{FULL[kind]} ↗</button>
         </footer>}
       </section>
     </div>
