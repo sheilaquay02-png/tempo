@@ -20,7 +20,6 @@ import {
   DEFAULT_HABITS,
   HABIT_TEMPLATES,
 } from "../constants/tempoConstants";
-import { pct } from "../utils/budgetUtils";
 import {
   habitFromTemplate,
   habitProgress,
@@ -69,22 +68,8 @@ import { activeTempoCalendars, activeTempoEvents, archiveImportedGoogleEvents, i
 import { prepareUndoRestore } from "../utils/undoRestore";
 import { useTempoUserKey } from "../hooks/useTempoPersistence";
 import { useTempoCloudSync, useTempoRealtimeSync } from "../hooks/useTempoCloudSync";
-import {
-  DEFAULT_BONUS_ALLOCATION_RULES,
-  DEFAULT_BUDGET_ACCOUNTS,
-  DEFAULT_BUDGET_BUCKETS,
-  DEFAULT_BUDGET_LEDGERS,
-  DEFAULT_BUDGET_PROFILE,
-  DEFAULT_BUDGET_TRANSACTIONS,
-} from "../constants/budgetConstants";
-import {
-  normalizeBonusAllocationRules,
-  normalizeBudgetAccounts,
-  normalizeBudgetBuckets,
-  normalizeBudgetLedgers,
-  normalizeBudgetProfile,
-  normalizeBudgetTransactions,
-} from "../utils/budgetPlanUtils";
+
+const pct = (done, total) => (total ? Math.max(0, Math.min(100, Math.round(done / total * 100))) : 0);
 
 // ─── Rhythm Stats ─────────────────────────────────────────────────────────────
 function labelForCheckIn(collection, id) {
@@ -296,7 +281,6 @@ export default function App({ windowMode = "full" }) {
   const [viewDate, setViewDate]     = useState(new Date(TODAY));
   const [miniScene, setMiniScene]   = useState("room"); // Mini Tempo room view: "room" | "town" | "cafe"
   const [page, setPage]             = useState("today"); // "today" | "calendar" | "tasks" | "room" | "town" | "cafe"
-  const [appMode, setAppModeRaw]    = useState(() => load(`${uk}_app_mode`, "schedule"));
   const [taskScope, setTaskScope]   = useState("day");
   const [taskPeriodDate, setTaskPeriodDate] = useState(new Date(TODAY));
   const [events, setEvRaw]          = useState(() => reviveEvents(load(`${uk}_ev`, INIT_EVENTS)));
@@ -354,12 +338,6 @@ export default function App({ windowMode = "full" }) {
   const [game, setGameRaw] = useState(() => normalizeGameState(load(`${uk}_game`, DEFAULT_GAME_STATE)));
   const [syncConflictLog, setSyncConflictLogRaw] = useState(() => normalizeSyncConflictLog(load(`${uk}_sync_conflict_log`, [])));
   const [dataMigrationVersion, setDataMigrationVersionRaw] = useState(() => Number(load(`${uk}_data_migration_version`, 0)) || 0);
-  const [budgetProfile, setBudgetProfileRaw] = useState(() => normalizeBudgetProfile(load(`${uk}_budget_profile`, DEFAULT_BUDGET_PROFILE)));
-  const [budgetAccounts, setBudgetAccountsRaw] = useState(() => normalizeBudgetAccounts(load(`${uk}_budget_accounts`, DEFAULT_BUDGET_ACCOUNTS)));
-  const [budgetLedgers, setBudgetLedgersRaw] = useState(() => normalizeBudgetLedgers(load(`${uk}_budget_ledgers`, DEFAULT_BUDGET_LEDGERS)));
-  const [budgetBuckets, setBudgetBucketsRaw] = useState(() => normalizeBudgetBuckets(load(`${uk}_budget_buckets`, DEFAULT_BUDGET_BUCKETS)));
-  const [budgetTransactions, setBudgetTransactionsRaw] = useState(() => normalizeBudgetTransactions(load(`${uk}_budget_transactions`, DEFAULT_BUDGET_TRANSACTIONS)));
-  const [bonusAllocationRules, setBonusAllocationRulesRaw] = useState(() => normalizeBonusAllocationRules(load(`${uk}_bonus_allocation_rules`, DEFAULT_BONUS_ALLOCATION_RULES)));
   const [showStats,    setShowStats]    = useState(false);
   const [showShortcuts,setShowShortcuts]= useState(false);
   const [showCarryOver,setShowCarryOver]= useState(false);
@@ -506,12 +484,6 @@ export default function App({ windowMode = "full" }) {
       setGameRaw(normalizeGameState(DEFAULT_GAME_STATE));
       setSyncConflictLogRaw([]);
       setDataMigrationVersionRaw(0);
-      setBudgetProfileRaw(normalizeBudgetProfile(DEFAULT_BUDGET_PROFILE));
-      setBudgetAccountsRaw(normalizeBudgetAccounts(DEFAULT_BUDGET_ACCOUNTS));
-      setBudgetLedgersRaw(normalizeBudgetLedgers(DEFAULT_BUDGET_LEDGERS));
-      setBudgetBucketsRaw(normalizeBudgetBuckets(DEFAULT_BUDGET_BUCKETS));
-      setBudgetTransactionsRaw(normalizeBudgetTransactions(DEFAULT_BUDGET_TRANSACTIONS));
-      setBonusAllocationRulesRaw(normalizeBonusAllocationRules(DEFAULT_BONUS_ALLOCATION_RULES));
       return;
     }
 
@@ -543,13 +515,6 @@ export default function App({ windowMode = "full" }) {
     setGameRaw(normalizeGameState(load(`${userKey}_game`, DEFAULT_GAME_STATE)));
     setSyncConflictLogRaw(normalizeSyncConflictLog(load(`${userKey}_sync_conflict_log`, [])));
     setDataMigrationVersionRaw(Number(load(`${userKey}_data_migration_version`, 0)) || 0);
-    setAppModeRaw(load(`${userKey}_app_mode`, "schedule"));
-    setBudgetProfileRaw(normalizeBudgetProfile(load(`${userKey}_budget_profile`, DEFAULT_BUDGET_PROFILE)));
-    setBudgetAccountsRaw(normalizeBudgetAccounts(load(`${userKey}_budget_accounts`, DEFAULT_BUDGET_ACCOUNTS)));
-    setBudgetLedgersRaw(normalizeBudgetLedgers(load(`${userKey}_budget_ledgers`, DEFAULT_BUDGET_LEDGERS)));
-    setBudgetBucketsRaw(normalizeBudgetBuckets(load(`${userKey}_budget_buckets`, DEFAULT_BUDGET_BUCKETS)));
-    setBudgetTransactionsRaw(normalizeBudgetTransactions(load(`${userKey}_budget_transactions`, DEFAULT_BUDGET_TRANSACTIONS)));
-    setBonusAllocationRulesRaw(normalizeBonusAllocationRules(load(`${userKey}_bonus_allocation_rules`, DEFAULT_BONUS_ALLOCATION_RULES)));
 
     const applyLoadedData = async ({ loadedEvents, loadedTasks, settings, updatedAt }) => {
       if (cancelled) return;
@@ -596,13 +561,6 @@ export default function App({ windowMode = "full" }) {
         notificationPreferences: normalizeNotificationPreferences(safeSettings.notificationPreferences ?? load(`${userKey}_notification_preferences`, DEFAULT_NOTIFICATION_PREFERENCES)),
         game: normalizeGameState(safeSettings.game ?? load(`${userKey}_game`, DEFAULT_GAME_STATE)),
         syncConflictLog: normalizeSyncConflictLog(safeSettings.syncConflictLog ?? load(`${userKey}_sync_conflict_log`, [])),
-        appMode: safeSettings.appMode ?? load(`${userKey}_app_mode`, "schedule"),
-        budgetProfile: normalizeBudgetProfile(safeSettings.budgetProfile ?? load(`${userKey}_budget_profile`, DEFAULT_BUDGET_PROFILE)),
-        budgetAccounts: normalizeBudgetAccounts(safeSettings.budgetAccounts ?? load(`${userKey}_budget_accounts`, DEFAULT_BUDGET_ACCOUNTS)),
-        budgetLedgers: normalizeBudgetLedgers(safeSettings.budgetLedgers ?? load(`${userKey}_budget_ledgers`, DEFAULT_BUDGET_LEDGERS)),
-        budgetBuckets: normalizeBudgetBuckets(safeSettings.budgetBuckets ?? load(`${userKey}_budget_buckets`, DEFAULT_BUDGET_BUCKETS)),
-        budgetTransactions: normalizeBudgetTransactions(safeSettings.budgetTransactions ?? load(`${userKey}_budget_transactions`, DEFAULT_BUDGET_TRANSACTIONS)),
-        bonusAllocationRules: normalizeBonusAllocationRules(safeSettings.bonusAllocationRules ?? load(`${userKey}_bonus_allocation_rules`, DEFAULT_BONUS_ALLOCATION_RULES)),
         dataMigrationVersion: Number(safeSettings.dataMigrationVersion ?? load(`${userKey}_data_migration_version`, 0)) || 0,
         memoryStorageMigratedAt: safeSettings.memoryStorageMigratedAt ?? load(`${userKey}_memory_storage_migrated_at`, null),
         journal: await decryptMemoryJournalFromStorage(userId, safeSettings.journal ?? load(`${userKey}_journal`, {})),
@@ -639,13 +597,6 @@ export default function App({ windowMode = "full" }) {
       setNotificationPreferencesRaw(normalizeNotificationPreferences(nextSettings.notificationPreferences));
       setGameRaw(normalizeGameState(nextSettings.game));
       setSyncConflictLogRaw(normalizeSyncConflictLog(nextSettings.syncConflictLog));
-      setAppModeRaw(["schedule", "budget", "overall"].includes(nextSettings.appMode) ? nextSettings.appMode : "schedule");
-      setBudgetProfileRaw(normalizeBudgetProfile(nextSettings.budgetProfile));
-      setBudgetAccountsRaw(normalizeBudgetAccounts(nextSettings.budgetAccounts));
-      setBudgetLedgersRaw(normalizeBudgetLedgers(nextSettings.budgetLedgers));
-      setBudgetBucketsRaw(normalizeBudgetBuckets(nextSettings.budgetBuckets));
-      setBudgetTransactionsRaw(normalizeBudgetTransactions(nextSettings.budgetTransactions));
-      setBonusAllocationRulesRaw(normalizeBonusAllocationRules(nextSettings.bonusAllocationRules));
       setDataMigrationVersionRaw(Number(nextSettings.dataMigrationVersion || 0));
       setMemoryStorageMigratedAtRaw(nextSettings.memoryStorageMigratedAt || null);
       setJournalRaw(nextSettings.journal || {});
@@ -674,13 +625,6 @@ export default function App({ windowMode = "full" }) {
       save(`${userKey}_notification_preferences`, normalizeNotificationPreferences(nextSettings.notificationPreferences));
       save(`${userKey}_game`, normalizeGameState(nextSettings.game));
       save(`${userKey}_sync_conflict_log`, normalizeSyncConflictLog(nextSettings.syncConflictLog));
-      save(`${userKey}_app_mode`, ["schedule", "budget", "overall"].includes(nextSettings.appMode) ? nextSettings.appMode : "schedule");
-      save(`${userKey}_budget_profile`, normalizeBudgetProfile(nextSettings.budgetProfile));
-      save(`${userKey}_budget_accounts`, normalizeBudgetAccounts(nextSettings.budgetAccounts));
-      save(`${userKey}_budget_ledgers`, normalizeBudgetLedgers(nextSettings.budgetLedgers));
-      save(`${userKey}_budget_buckets`, normalizeBudgetBuckets(nextSettings.budgetBuckets));
-      save(`${userKey}_budget_transactions`, normalizeBudgetTransactions(nextSettings.budgetTransactions));
-      save(`${userKey}_bonus_allocation_rules`, normalizeBonusAllocationRules(nextSettings.bonusAllocationRules));
       save(`${userKey}_data_migration_version`, Number(nextSettings.dataMigrationVersion || 0));
       save(`${userKey}_memory_storage_migrated_at`, nextSettings.memoryStorageMigratedAt || null);
       save(`${userKey}_planning_rules`, normalizePlanningRules(nextSettings.planningRules));
@@ -736,13 +680,6 @@ export default function App({ windowMode = "full" }) {
           notificationPreferences: normalizeNotificationPreferences(load(`${userKey}_notification_preferences`, DEFAULT_NOTIFICATION_PREFERENCES)),
           game: normalizeGameState(load(`${userKey}_game`, DEFAULT_GAME_STATE)),
           syncConflictLog: normalizeSyncConflictLog(load(`${userKey}_sync_conflict_log`, [])),
-          appMode: load(`${userKey}_app_mode`, "schedule"),
-          budgetProfile: normalizeBudgetProfile(load(`${userKey}_budget_profile`, DEFAULT_BUDGET_PROFILE)),
-          budgetAccounts: normalizeBudgetAccounts(load(`${userKey}_budget_accounts`, DEFAULT_BUDGET_ACCOUNTS)),
-          budgetLedgers: normalizeBudgetLedgers(load(`${userKey}_budget_ledgers`, DEFAULT_BUDGET_LEDGERS)),
-          budgetBuckets: normalizeBudgetBuckets(load(`${userKey}_budget_buckets`, DEFAULT_BUDGET_BUCKETS)),
-          budgetTransactions: normalizeBudgetTransactions(load(`${userKey}_budget_transactions`, DEFAULT_BUDGET_TRANSACTIONS)),
-          bonusAllocationRules: normalizeBonusAllocationRules(load(`${userKey}_bonus_allocation_rules`, DEFAULT_BONUS_ALLOCATION_RULES)),
           dataMigrationVersion: Number(load(`${userKey}_data_migration_version`, 0)) || 0,
           memoryStorageMigratedAt: load(`${userKey}_memory_storage_migrated_at`, null),
           journal: load(`${userKey}_journal`, {}),
@@ -801,13 +738,6 @@ export default function App({ windowMode = "full" }) {
           notificationPreferences: normalizeNotificationPreferences(load(`${userKey}_notification_preferences`, DEFAULT_NOTIFICATION_PREFERENCES)),
           game: normalizeGameState(load(`${userKey}_game`, DEFAULT_GAME_STATE)),
           syncConflictLog: normalizeSyncConflictLog(load(`${userKey}_sync_conflict_log`, [])),
-          appMode: load(`${userKey}_app_mode`, "schedule"),
-          budgetProfile: normalizeBudgetProfile(load(`${userKey}_budget_profile`, DEFAULT_BUDGET_PROFILE)),
-          budgetAccounts: normalizeBudgetAccounts(load(`${userKey}_budget_accounts`, DEFAULT_BUDGET_ACCOUNTS)),
-          budgetLedgers: normalizeBudgetLedgers(load(`${userKey}_budget_ledgers`, DEFAULT_BUDGET_LEDGERS)),
-          budgetBuckets: normalizeBudgetBuckets(load(`${userKey}_budget_buckets`, DEFAULT_BUDGET_BUCKETS)),
-          budgetTransactions: normalizeBudgetTransactions(load(`${userKey}_budget_transactions`, DEFAULT_BUDGET_TRANSACTIONS)),
-          bonusAllocationRules: normalizeBonusAllocationRules(load(`${userKey}_bonus_allocation_rules`, DEFAULT_BONUS_ALLOCATION_RULES)),
           dataMigrationVersion: Number(load(`${userKey}_data_migration_version`, 0)) || 0,
             memoryStorageMigratedAt: load(`${userKey}_memory_storage_migrated_at`, null),
             journal: load(`${userKey}_journal`, {}),
@@ -862,13 +792,6 @@ export default function App({ windowMode = "full" }) {
           notificationPreferences: normalizeNotificationPreferences(load(`${userKey}_notification_preferences`, DEFAULT_NOTIFICATION_PREFERENCES)),
           game: normalizeGameState(load(`${userKey}_game`, DEFAULT_GAME_STATE)),
           syncConflictLog: normalizeSyncConflictLog(load(`${userKey}_sync_conflict_log`, [])),
-          appMode: load(`${userKey}_app_mode`, "schedule"),
-          budgetProfile: normalizeBudgetProfile(load(`${userKey}_budget_profile`, DEFAULT_BUDGET_PROFILE)),
-          budgetAccounts: normalizeBudgetAccounts(load(`${userKey}_budget_accounts`, DEFAULT_BUDGET_ACCOUNTS)),
-          budgetLedgers: normalizeBudgetLedgers(load(`${userKey}_budget_ledgers`, DEFAULT_BUDGET_LEDGERS)),
-          budgetBuckets: normalizeBudgetBuckets(load(`${userKey}_budget_buckets`, DEFAULT_BUDGET_BUCKETS)),
-          budgetTransactions: normalizeBudgetTransactions(load(`${userKey}_budget_transactions`, DEFAULT_BUDGET_TRANSACTIONS)),
-          bonusAllocationRules: normalizeBonusAllocationRules(load(`${userKey}_bonus_allocation_rules`, DEFAULT_BONUS_ALLOCATION_RULES)),
           dataMigrationVersion: Number(load(`${userKey}_data_migration_version`, 0)) || 0,
           memoryStorageMigratedAt: load(`${userKey}_memory_storage_migrated_at`, null),
           journal: load(`${userKey}_journal`, {}),
@@ -909,13 +832,6 @@ export default function App({ windowMode = "full" }) {
           notificationPreferences: normalizeNotificationPreferences(DEFAULT_NOTIFICATION_PREFERENCES),
           game: normalizeGameState(DEFAULT_GAME_STATE),
           syncConflictLog: [],
-          appMode: "schedule",
-          budgetProfile: normalizeBudgetProfile(DEFAULT_BUDGET_PROFILE),
-          budgetAccounts: normalizeBudgetAccounts(DEFAULT_BUDGET_ACCOUNTS),
-          budgetLedgers: normalizeBudgetLedgers(DEFAULT_BUDGET_LEDGERS),
-          budgetBuckets: normalizeBudgetBuckets(DEFAULT_BUDGET_BUCKETS),
-          budgetTransactions: normalizeBudgetTransactions(DEFAULT_BUDGET_TRANSACTIONS),
-          bonusAllocationRules: normalizeBonusAllocationRules(DEFAULT_BONUS_ALLOCATION_RULES),
           dataMigrationVersion: Core.DATA_MIGRATION_VERSION,
           memoryStorageMigratedAt: null,
           journal: {},
@@ -964,13 +880,6 @@ export default function App({ windowMode = "full" }) {
           notificationPreferences: normalizeNotificationPreferences(load(`${userKey}_notification_preferences`, DEFAULT_NOTIFICATION_PREFERENCES)),
           game: normalizeGameState(load(`${userKey}_game`, DEFAULT_GAME_STATE)),
           syncConflictLog: normalizeSyncConflictLog(load(`${userKey}_sync_conflict_log`, [])),
-          appMode: load(`${userKey}_app_mode`, "schedule"),
-          budgetProfile: normalizeBudgetProfile(load(`${userKey}_budget_profile`, DEFAULT_BUDGET_PROFILE)),
-          budgetAccounts: normalizeBudgetAccounts(load(`${userKey}_budget_accounts`, DEFAULT_BUDGET_ACCOUNTS)),
-          budgetLedgers: normalizeBudgetLedgers(load(`${userKey}_budget_ledgers`, DEFAULT_BUDGET_LEDGERS)),
-          budgetBuckets: normalizeBudgetBuckets(load(`${userKey}_budget_buckets`, DEFAULT_BUDGET_BUCKETS)),
-          budgetTransactions: normalizeBudgetTransactions(load(`${userKey}_budget_transactions`, DEFAULT_BUDGET_TRANSACTIONS)),
-          bonusAllocationRules: normalizeBonusAllocationRules(load(`${userKey}_bonus_allocation_rules`, DEFAULT_BONUS_ALLOCATION_RULES)),
           dataMigrationVersion: Number(load(`${userKey}_data_migration_version`, 0)) || 0,
           memoryStorageMigratedAt: load(`${userKey}_memory_storage_migrated_at`, null),
           journal: load(`${userKey}_journal`, {}),
@@ -1020,13 +929,6 @@ export default function App({ windowMode = "full" }) {
     notificationPreferences: normalizeNotificationPreferences(notificationPreferences),
     game: normalizeGameState(game),
     syncConflictLog: normalizeSyncConflictLog(syncConflictLog),
-    appMode: ["schedule", "budget", "overall"].includes(appMode) ? appMode : "schedule",
-    budgetProfile: normalizeBudgetProfile(budgetProfile),
-    budgetAccounts: normalizeBudgetAccounts(budgetAccounts),
-    budgetLedgers: normalizeBudgetLedgers(budgetLedgers),
-    budgetBuckets: normalizeBudgetBuckets(budgetBuckets),
-    budgetTransactions: normalizeBudgetTransactions(budgetTransactions),
-    bonusAllocationRules: normalizeBonusAllocationRules(bonusAllocationRules),
     // The version this device's data has actually been migrated to (not the app's
     // latest), so a pending migration is never marked done without running.
     dataMigrationVersion: Number(dataMigrationVersion || 0) || 0,
@@ -1081,13 +983,6 @@ export default function App({ windowMode = "full" }) {
         notificationPreferences: normalizeNotificationPreferences(nextSettings?.notificationPreferences || notificationPreferences),
         game: normalizeGameState(nextSettings?.game || game),
         syncConflictLog: normalizeSyncConflictLog(nextSettings?.syncConflictLog || syncConflictLog),
-        appMode: ["schedule", "budget", "overall"].includes(nextSettings?.appMode) ? nextSettings.appMode : (["schedule", "budget", "overall"].includes(appMode) ? appMode : "schedule"),
-        budgetProfile: normalizeBudgetProfile(nextSettings?.budgetProfile || budgetProfile),
-        budgetAccounts: normalizeBudgetAccounts(nextSettings?.budgetAccounts || budgetAccounts),
-        budgetLedgers: normalizeBudgetLedgers(nextSettings?.budgetLedgers || budgetLedgers),
-        budgetBuckets: normalizeBudgetBuckets(nextSettings?.budgetBuckets || budgetBuckets),
-        budgetTransactions: normalizeBudgetTransactions(nextSettings?.budgetTransactions || budgetTransactions),
-        bonusAllocationRules: normalizeBonusAllocationRules(nextSettings?.bonusAllocationRules || bonusAllocationRules),
         dataMigrationVersion: Math.max(Number(nextSettings?.dataMigrationVersion || 0), Number(dataMigrationVersion || 0)),
         mealBreaks: normalizeMealBreaks(nextSettings?.mealBreaks || mealBreaks),
         planningRules: normalizePlanningRules(nextSettings?.planningRules || planningRules),
@@ -1132,13 +1027,6 @@ export default function App({ windowMode = "full" }) {
       setNotificationPreferencesRaw(normalizeNotificationPreferences(normalizedSettings.notificationPreferences));
       setGameRaw(normalizeGameState(normalizedSettings.game));
       setSyncConflictLogRaw(normalizeSyncConflictLog(normalizedSettings.syncConflictLog));
-      setAppModeRaw(["schedule", "budget", "overall"].includes(normalizedSettings.appMode) ? normalizedSettings.appMode : "schedule");
-      setBudgetProfileRaw(normalizeBudgetProfile(normalizedSettings.budgetProfile));
-      setBudgetAccountsRaw(normalizeBudgetAccounts(normalizedSettings.budgetAccounts));
-      setBudgetLedgersRaw(normalizeBudgetLedgers(normalizedSettings.budgetLedgers));
-      setBudgetBucketsRaw(normalizeBudgetBuckets(normalizedSettings.budgetBuckets));
-      setBudgetTransactionsRaw(normalizeBudgetTransactions(normalizedSettings.budgetTransactions));
-      setBonusAllocationRulesRaw(normalizeBonusAllocationRules(normalizedSettings.bonusAllocationRules));
       setDataMigrationVersionRaw(Number(normalizedSettings.dataMigrationVersion || 0));
       setMemoryStorageMigratedAtRaw(normalizedSettings.memoryStorageMigratedAt || null);
       setJournalRaw(normalizedSettings.journal || {});
@@ -1177,13 +1065,6 @@ export default function App({ windowMode = "full" }) {
       save(`${uk}_notification_preferences`, normalizeNotificationPreferences(normalizedSettings.notificationPreferences));
       save(`${uk}_game`, normalizeGameState(normalizedSettings.game));
       save(`${uk}_sync_conflict_log`, normalizeSyncConflictLog(normalizedSettings.syncConflictLog));
-      save(`${uk}_app_mode`, ["schedule", "budget", "overall"].includes(normalizedSettings.appMode) ? normalizedSettings.appMode : "schedule");
-      save(`${uk}_budget_profile`, normalizeBudgetProfile(normalizedSettings.budgetProfile));
-      save(`${uk}_budget_accounts`, normalizeBudgetAccounts(normalizedSettings.budgetAccounts));
-      save(`${uk}_budget_ledgers`, normalizeBudgetLedgers(normalizedSettings.budgetLedgers));
-      save(`${uk}_budget_buckets`, normalizeBudgetBuckets(normalizedSettings.budgetBuckets));
-      save(`${uk}_budget_transactions`, normalizeBudgetTransactions(normalizedSettings.budgetTransactions));
-      save(`${uk}_bonus_allocation_rules`, normalizeBonusAllocationRules(normalizedSettings.bonusAllocationRules));
       save(`${uk}_data_migration_version`, Number(normalizedSettings.dataMigrationVersion || 0));
       save(`${uk}_memory_storage_migrated_at`, normalizedSettings.memoryStorageMigratedAt || null);
       saveJournalLocal(uk, auth.user.id, normalizedSettings.journal || {});
@@ -1306,13 +1187,6 @@ export default function App({ windowMode = "full" }) {
     save(`${uk}_notification_preferences`, normalizeNotificationPreferences(next.notificationPreferences));
     save(`${uk}_game`, normalizeGameState(next.game));
     save(`${uk}_sync_conflict_log`, normalizeSyncConflictLog(next.syncConflictLog));
-    save(`${uk}_app_mode`, ["schedule", "budget", "overall"].includes(next.appMode) ? next.appMode : "schedule");
-    save(`${uk}_budget_profile`, normalizeBudgetProfile(next.budgetProfile));
-    save(`${uk}_budget_accounts`, normalizeBudgetAccounts(next.budgetAccounts));
-    save(`${uk}_budget_ledgers`, normalizeBudgetLedgers(next.budgetLedgers));
-    save(`${uk}_budget_buckets`, normalizeBudgetBuckets(next.budgetBuckets));
-    save(`${uk}_budget_transactions`, normalizeBudgetTransactions(next.budgetTransactions));
-    save(`${uk}_bonus_allocation_rules`, normalizeBonusAllocationRules(next.bonusAllocationRules));
     save(`${uk}_data_migration_version`, Number(next.dataMigrationVersion || 0));
     save(`${uk}_memory_storage_migrated_at`, next.memoryStorageMigratedAt || null);
     saveJournalLocal(uk, auth.user?.id, next.journal ?? journal);
@@ -1323,31 +1197,6 @@ export default function App({ windowMode = "full" }) {
     }
   };
 
-  const persistBudgetSettings = overrides => {
-    const next = currentSettings(overrides);
-    save(`${uk}_app_mode`, ["schedule", "budget", "overall"].includes(next.appMode) ? next.appMode : "schedule");
-    save(`${uk}_budget_profile`, normalizeBudgetProfile(next.budgetProfile));
-    save(`${uk}_budget_accounts`, normalizeBudgetAccounts(next.budgetAccounts));
-    save(`${uk}_budget_ledgers`, normalizeBudgetLedgers(next.budgetLedgers));
-    save(`${uk}_budget_buckets`, normalizeBudgetBuckets(next.budgetBuckets));
-    save(`${uk}_budget_transactions`, normalizeBudgetTransactions(next.budgetTransactions));
-    save(`${uk}_bonus_allocation_rules`, normalizeBonusAllocationRules(next.bonusAllocationRules));
-    save(`${uk}_updated_at`, new Date().toISOString());
-    if (auth.user && dataReady) queueCloudSave(events, tasks, next);
-    else markPendingLocalChange();
-  };
-
-  const setAppMode = mode => {
-    const next = ["schedule", "budget", "overall"].includes(mode) ? mode : "schedule";
-    setAppModeRaw(next);
-    persistBudgetSettings({ appMode: next });
-    closeSidebarOnMobile();
-  };
-  const setBudgetProfile = value => { const next = normalizeBudgetProfile(typeof value === "function" ? value(budgetProfile) : value); setBudgetProfileRaw(next); persistBudgetSettings({ budgetProfile: next }); };
-  const setBudgetAccounts = value => { const next = normalizeBudgetAccounts(typeof value === "function" ? value(budgetAccounts) : value); setBudgetAccountsRaw(next); persistBudgetSettings({ budgetAccounts: next }); };
-  const setBudgetLedgers = value => { const next = normalizeBudgetLedgers(typeof value === "function" ? value(budgetLedgers) : value); setBudgetLedgersRaw(next); persistBudgetSettings({ budgetLedgers: next }); };
-  const setBudgetBuckets = value => { const next = normalizeBudgetBuckets(typeof value === "function" ? value(budgetBuckets) : value); setBudgetBucketsRaw(next); persistBudgetSettings({ budgetBuckets: next }); };
-  const setBudgetTransactions = value => { const next = normalizeBudgetTransactions(typeof value === "function" ? value(budgetTransactions) : value); setBudgetTransactionsRaw(next); persistBudgetSettings({ budgetTransactions: next }); };
 
 
   useEffect(() => {
@@ -3003,7 +2852,6 @@ export default function App({ windowMode = "full" }) {
   function handleDrop(ids)      { pushUndo(); setTasks(ts => ts.filter(t => !ids.includes(t.id))); setShowCarryOver(false); setToast({ text: `Dropped ${ids.length} task${ids.length === 1 ? "" : "s"} ✓`, ts: Date.now() }); }
 
   // The desktop companion uses the existing authenticated task/event state.
-  // It intentionally never opens or writes Budget records.
   function addQuickTodayTask(title) {
     const clean=String(title||"").trim();
     if(!clean)return;
@@ -3141,17 +2989,15 @@ export default function App({ windowMode = "full" }) {
     sun.setDate(mon.getDate() + 6);
     return `${formatWithDisplayTimezone(mon, { month: "short", day: "numeric" })} – ${formatWithDisplayTimezone(sun, { month: "short", day: "numeric" })}`;
   })() : formatWithDisplayTimezone(viewDate, { month: "long", year: "numeric" });
-  // Budget and Overall were removed from the app (2026-11-29). Budget records still load and save untouched
-  // with the rest of your data (and are in Download my data); they're just no longer shown.
+  // Budget and Overall were removed from the app (2026-11-29) and their saved records deleted on request
+  // (data version 18 clears them from this device and the cloud copy).
 
   function navigateFromSidebar(nextPage) {
-    setAppMode("schedule");
     setPage(["today", "calendar", "tasks", "room", "town"].includes(nextPage) ? nextPage : "today");
     closeSidebarOnMobile();
   }
 
   function navigateFromMobileNav(nextPage) {
-    setAppMode("schedule");
     setPage(["today", "calendar", "tasks", "room", "town"].includes(nextPage) ? nextPage : "today");
     setSidebarOpen(false);
   }
