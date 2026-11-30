@@ -92,3 +92,7 @@ test("new hats bring a back view on a bigger canvas, with every picture present"
   for (const h of hats) for (const v of ["front", "side", "back"]) assert.ok(existsSync(`public/game/accessories/${h.id}/${v}.png`), `${h.id} ${v}`);
   assert.match(read("lib/game/accessories.js"), /hat: \{ w: 288, h: 256, ax: 144, ay: 240, back: true, scale: 0.6, sideFacesLeft: false \}/);
 });
+
+test("the dogs are called Sugar, Lola, Luna and Truffle (saved keys unchanged)", () => {
+  assert.deepEqual(DOGS.map(d => [d.key, d.name]), [["westie", "Sugar"], ["cream", "Lola"], ["bernie", "Luna"], ["charcoal", "Truffle"]]);
+});
